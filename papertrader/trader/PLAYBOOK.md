@@ -31,3 +31,13 @@ Many settings are tried each run, so a slightly better number is usually noise.
 
 ## Tuning log
 - 2026-12-04: switched A4 (intraday ORB) -> B1 at the user's request to change whatever is needed for a higher win rate.
+
+## Goal (user, 2026-12-04)
+Aim as close to 100% wins as possible while staying profitable; keep raising the win rate every week.
+Never take a higher win rate that loses money (tiny targets / no stops look good until one big loss).
+
+## Idea queue (test in research/portsim, adopt only per the change rule)
+- 2026-12-04 tested: selling sooner (RSI2 > 50 or 60) did NOT raise wins (62-66%) and turned profit negative. Keep RSI2 > 70.
+- Next: double-oversold entry (IBS < 0.1 AND RSI2 < 10); skip entries in the days before earnings;
+  market regime filter (SPY above 50-day / VIX level); sector-strength rank; wait-for-confirmation entry
+  (buy next day only if it opens/holds above the signal low); scale-out half at +1 ATR.
