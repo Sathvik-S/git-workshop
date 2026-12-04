@@ -1,0 +1,11 @@
+{
+ "start": 5000.0,
+ "cash": 4872.56,
+ "prior_realized": -140.39,
+ "prior_trades": 22,
+ "prior_wins": 6,
+ "positions": {},
+ "closed": [],
+ "equity_peak": 4872.56,
+ "strategy": "B1"
+}
