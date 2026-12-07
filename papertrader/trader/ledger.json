@@ -1,11 +1,104 @@
 {
  "start": 5000.0,
- "cash": 4872.56,
+ "cash": 0.36,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
- "positions": {},
+ "positions": {
+  "ZS": {
+   "qty": 0.5936,
+   "entry": 273.36,
+   "date": "2026-12-07",
+   "stop": 204.48,
+   "days": 0,
+   "target": 277.47,
+   "checked": 1796676481,
+   "mom": 66.1,
+   "ibs": 0.059,
+   "r2": 29.6
+  },
+  "ACN": {
+   "qty": 0.6526,
+   "entry": 248.65,
+   "date": "2026-12-07",
+   "stop": 214.57,
+   "days": 0,
+   "target": 252.37,
+   "checked": 1796676481,
+   "mom": 35.2,
+   "ibs": 0.023,
+   "r2": 48.1
+  },
+  "DOCU": {
+   "qty": 1.8383,
+   "entry": 88.28,
+   "date": "2026-12-07",
+   "stop": 73.12,
+   "days": 0,
+   "target": 89.6,
+   "checked": 1796676481,
+   "mom": 34.5,
+   "ibs": 0.036,
+   "r2": 83.8
+  },
+  "ROP": {
+   "qty": 0.3318,
+   "entry": 489.08,
+   "date": "2026-12-07",
+   "stop": 451.42,
+   "days": 0,
+   "target": 496.41,
+   "checked": 1796676481,
+   "mom": 25.9,
+   "ibs": 0.03,
+   "r2": 50.6
+  },
+  "OKTA": {
+   "qty": 0.7891,
+   "entry": 205.63,
+   "date": "2026-12-07",
+   "stop": 148.69,
+   "days": 0,
+   "target": 208.71,
+   "checked": 1796676481,
+   "mom": 23.5,
+   "ibs": 0.003,
+   "r2": 20.2
+  },
+  "COST": {
+   "qty": 0.1479,
+   "entry": 1097.47,
+   "date": "2026-12-07",
+   "stop": 1040.95,
+   "days": 0,
+   "target": 1113.93,
+   "checked": 1796676481,
+   "mom": 21.3,
+   "ibs": 0.078,
+   "r2": 48.7
+  }
+ },
  "closed": [],
  "equity_peak": 4872.56,
- "strategy": "C2"
+ "strategy": "C2",
+ "core_vol": 0.427,
+ "core": {
+  "SGOV": 38.7749
+ },
+ "core_log": [
+  {
+   "date": "2026-12-07",
+   "action": "BUY",
+   "sym": "SGOV",
+   "qty": 38.7749,
+   "px": 100.4800033569336,
+   "value": 3896.1
+  }
+ ],
+ "core_trend": "OUT",
+ "core_px": {
+  "SGOV": 100.48,
+  "QLD": 69.97
+ },
+ "last_run": "2026-12-07"
 }

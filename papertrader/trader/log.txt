@@ -1,0 +1,10 @@
+2026-12-07 15:47:59 C1 run 2026-12-07: fetched 253 symbols (SPY 720.46)
+2026-12-07 15:48:01 core: QQQ 643.61 vs 175-day avg 697.86 (-7.8%), 10-day vol 43% (max 40%) -> OUT -> hold SGOV
+2026-12-07 15:48:01 CORE BUY SGOV x38.77 @ 100.48 = $3896.10 (target 80% of equity)
+2026-12-07 15:48:01 signals today: 36 (ZS, ACN, DOCU, ROP, OKTA, COST, ADP, YUM, CRWD, LOW, NET, WMT); free slots 6
+2026-12-07 15:48:01 ENTRY ZS x0.5936 @ 273.36 target 277.47 stop 204.48 (risk to stop $41) | IBS 0.06, RSI2 30, 60d momentum +66%, 60% above 200d
+2026-12-07 15:48:01 ENTRY ACN x0.6526 @ 248.65 target 252.37 stop 214.57 (risk to stop $22) | IBS 0.02, RSI2 48, 60d momentum +35%, 31% above 200d
+2026-12-07 15:48:01 ENTRY DOCU x1.838 @ 88.28 target 89.60 stop 73.12 (risk to stop $28) | IBS 0.04, RSI2 84, 60d momentum +34%, 52% above 200d
+2026-12-07 15:48:01 ENTRY ROP x0.3318 @ 489.08 target 496.41 stop 451.42 (risk to stop $12) | IBS 0.03, RSI2 51, 60d momentum +26%, 29% above 200d
+2026-12-07 15:48:01 ENTRY OKTA x0.7891 @ 205.63 target 208.71 stop 148.69 (risk to stop $45) | IBS 0.00, RSI2 20, 60d momentum +24%, 49% above 200d
+2026-12-07 15:48:01 ENTRY COST x0.1479 @ 1097.47 target 1113.93 stop 1040.95 (risk to stop $8) | IBS 0.08, RSI2 49, 60d momentum +21%, 12% above 200d

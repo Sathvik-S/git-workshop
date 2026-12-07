@@ -127,7 +127,7 @@ def run(dry=False):
         except Exception as e:
             pass
         time.sleep(0.1)
-    log('C1 run %s: fetched %d symbols (SPY %.2f)' % (today, len(data), sd['c']))
+    log('%s run %s: fetched %d symbols (SPY %.2f)' % (L.get('strategy', 'C2'), today, len(data), sd['c']))
     cost = CFG['cost']
     # 0) extended-hours take-profits since the last check (overnight / pre-market)
     check(L, save_it=False)
