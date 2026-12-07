@@ -3,8 +3,11 @@
 cd "$(dirname "$0")/.." || exit 1
 python3 -I bin/fetch.py daily | tail -2
 python3 -I bin/research_daily.py | head -12
-echo "--- current B1 portfolio sim"
-python3 -I bin/portsim.py '{"rank":"mom"}' 2>/dev/null
+echo "--- current B2 portfolio sim (regular hours only)"
+python3 -I bin/portsim.py '{"rank":"mom","tp":0.015,"H":5,"slots":6}' 2>/dev/null
+echo "--- extended-hours take-profit research (60d 5m, conservative)"
+python3 -I bin/fetch.py ext | tail -1
+CONS=1 python3 -I bin/research_ext.py
 echo "--- live B1 journal"
 [ -f trader/journal.csv ] && python3 -I - <<'P'
 import csv
