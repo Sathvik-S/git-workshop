@@ -10,12 +10,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kind = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'data', kind)
 os.makedirs(out, exist_ok=True)
-rng, iv = ('2y', '1d') if kind == 'daily' else ('60d', '5m')
+rng, iv = {'daily': ('2y', '1d'), 'intra': ('60d', '5m'), 'ext': ('60d', '5m')}[kind]
 syms = open(os.path.join(ROOT, 'trader', 'universe.txt')).read().split()
 ok = bad = 0
 for s in syms:
     try:
-        t = scan.yahoo_get('/v8/finance/chart/%s?range=%s&interval=%s' % (s, rng, iv))
+        t = scan.yahoo_get('/v8/finance/chart/%s?range=%s&interval=%s%s' % (s, rng, iv, '&includePrePost=true' if kind == 'ext' else ''))
         r = json.loads(t)['chart']['result'][0]
         q = r['indicators']['quote'][0]
         rows = [(ts, o, h, l, c, v) for ts, o, h, l, c, v in

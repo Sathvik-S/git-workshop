@@ -6,7 +6,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from research_daily import load, prep, sma, COST
 
-p = dict(fam='ibs', th=0.1, trend=200, xs=0, xr=70, H=10, stopk=3.0, spyf=0, slots=5, rank='r2', start=4872.56)
+p = dict(tp=0, fam='ibs', th=0.1, trend=200, xs=0, xr=70, H=10, stopk=3.0, spyf=0, slots=5, rank='r2', start=4872.56)
 p.update(json.loads(sys.argv[1]) if len(sys.argv) > 1 else {})
 data = load()
 spy = data['SPY']; sm = {int(t): c > m for t, c, m in zip(spy[:, 0], spy[:, 4], sma(spy[:, 4], 200))}
@@ -25,6 +25,7 @@ for d in days:
         if i is None: continue
         q, e, i0, stop = pos[s]; x = None
         if p['stopk'] and P['l'][i] <= stop: x = min(P['o'][i], stop)
+        elif p['tp'] and P['h'][i] >= e * (1 + p['tp']): x = max(P['o'][i], e * (1 + p['tp']))
         elif p['xs'] and P['c'][i] > P['s%d' % p['xs']][i]: x = P['c'][i]
         elif p['xr'] and P['r2'][i] > p['xr']: x = P['c'][i]
         elif i - i0 >= p['H']: x = P['c'][i]
