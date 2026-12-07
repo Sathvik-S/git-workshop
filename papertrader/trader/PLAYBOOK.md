@@ -60,12 +60,19 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: B2 -> C1 (80% QLD/SGOV trend core + 20% B2). User: holding QQQ/VOO beat B2. 10y: C1 +26.5%/yr vs QQQ +17.7%, DD -31% vs -36%.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
-## Goal (user, 2026-12-04)
-Aim as close to 100% wins as possible while staying profitable; keep raising the win rate every week.
+## Goal (user, 2026-12-04 / 12-07)
+1. Beat index ETFs (QQQ, VOO/SPY) on total return, with a drawdown no worse than theirs.
+2. Aim as close to 100% wins as possible while staying profitable; keep raising the win rate every week.
+3. Standing directive (2026-12-07): always run whichever strategy is best; keep iterating and self-improving
+   until the goal is met. Adopt a better strategy WITHOUT waiting for approval (paper only), as long as it passes
+   the change rules, and tell the user what changed and why.
 Never take a higher win rate that loses money (tiny targets / no stops look good until one big loss).
 
 ## Idea queue (test in research/portsim, adopt only per the change rule)
 - 2026-12-04 tested: selling sooner (RSI2 > 50 or 60) did NOT raise wins (62-66%) and turned profit negative. Keep RSI2 > 70.
+- Core ideas (C1): dual filter (QQQ > SMA175 AND SMA50 > SMA200); volatility filter (stay in T-bills when QQQ
+  20d vol is extreme); faster exit / slower entry bands; GLD or TLT instead of SGOV when OUT; 3x (TQQQ) at a
+  smaller weight; core/satellite weight; momentum rotation among QQQ/SPY/sector ETFs.
 - Next: double-oversold entry (IBS < 0.1 AND RSI2 < 10); skip entries in the days before earnings;
   market regime filter (SPY above 50-day / VIX level); sector-strength rank; wait-for-confirmation entry
   (buy next day only if it opens/holds above the signal low); scale-out half at +1 ATR.
