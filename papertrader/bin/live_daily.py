@@ -141,13 +141,13 @@ def run(dry=False):
         x = reason = None
         tgt = p.get('target')
         if d['l'] <= p['stop']:
-            x, reason = min(d['o'], p['stop']), 'stop'
+            x, reason = min(d['o'], p['stop']), 'hit safety stop'
         elif tgt and d['h'] >= tgt:
-            x, reason = max(d['o'], tgt), 'take-profit +%.1f%% (regular hours)' % (100 * CFG['tp'])
+            x, reason = max(d['o'], tgt), 'hit profit target (+%.1f%%)' % (100 * CFG['tp'])
         elif d['r2'] > CFG['rsi_exit']:
-            x, reason = d['c'], 'bounce (RSI2 %.0f)' % d['r2']
+            x, reason = d['c'], 'stock bounced back up'
         elif held >= CFG['max_hold']:
-            x, reason = d['c'], 'time (%d days)' % held
+            x, reason = d['c'], 'held %d days, time limit' % held
         if x is None:
             continue
         close_pos(L, s, x, reason, today)
@@ -220,7 +220,7 @@ def check(L=None, save_it=True):
                 continue  # regular hours: handled by 'run' with the daily high
             if c >= tgt:
                 sess = 'after-hours' if hhmm >= 1600 and hhmm < 2100 else 'pre-market' if 400 <= hhmm < 930 else 'overnight'
-                close_pos(L, s, tgt, 'take-profit +%.1f%% (%s %02d:%02d ET)' % (100 * CFG['tp'], sess, hm.hour, hm.minute), hm.date().isoformat())
+                close_pos(L, s, tgt, 'hit profit target (+%.1f%%, %s %02d:%02d ET)' % (100 * CFG['tp'], sess, hm.hour, hm.minute), hm.date().isoformat())
                 n += 1
                 break
         else:
@@ -294,42 +294,73 @@ def status():
     summary(L, px)
 
 
-def summary(L, px=None):
+def summary(L, px=None, write=True):
+    """Plain-English account report. Printed, and saved to trader/LEDGER.md (the readable ledger)."""
     px = px or {}
-    pos = L['positions']
-    mv = sum(p['qty'] * px.get(s, p['entry']) for s, p in pos.items())
-    upnl = sum(p['qty'] * (px.get(s, p['entry']) - p['entry']) for s, p in pos.items())
-    cl = L['closed']
-    real_b1 = sum(c['pnl'] for c in cl)
-    wins_b1 = sum(c['pnl'] > 0 for c in cl)
-    real = L['prior_realized'] + real_b1
+    pos = L['positions']; cl = L['closed']
     cpx = lambda s: px.get(s, L.get('core_px', {}).get(s, 0))
-    cv = sum(q * cpx(s) for s, q in L.get('core', {}).items())
-    eq = L['cash'] + mv + cv
-    n = L['prior_trades'] + len(cl); w = L['prior_wins'] + wins_b1
-    print('\n**Account summary**\n\n| Item | Amount |\n|---|---|')
-    print('| Starting balance | $%.2f |' % L['start'])
-    print('| Realized P&L (all time) | %s |' % money(real))
-    print('| - of which old breakout strategy (to Dec 3) | %s |' % money(L['prior_realized']))
-    print('| - of which new strategy (C1/C2, from Dec 7) | %s |' % money(real_b1))
-    for s, q in L.get('core', {}).items():
-        print('| Core holding: %s x%.4g (QQQ trend %s) | $%.2f |' % (s, q, L.get('core_trend', '?'), q * cpx(s)))
-    print('| B2 open positions (market value) | $%.2f |' % mv)
-    print('| Open P&L (unrealized) | %s |' % money(upnl))
-    print('| Cash | $%.2f |' % L['cash'])
-    print('| **Total balance (cash + positions)** | **$%.2f** |' % eq)
-    print('| Return since start | %+.2f%% |' % (100 * (eq / L['start'] - 1)))
-    print('| New-strategy trades closed | %d (%d wins%s) |' % (len(cl), wins_b1, ', %.0f%% win rate' % (100 * wins_b1 / len(cl)) if cl else ''))
-    print('| All trades closed | %d (%d wins, %.0f%%) |' % (n, w, 100 * w / n if n else 0))
+    core_v = sum(q * cpx(s) for s, q in L.get('core', {}).items())
+    stocks_v = sum(p['qty'] * px.get(s, p['entry']) for s, p in pos.items())
+    eq = L['cash'] + stocks_v + core_v
+    new_pnl = sum(c['pnl'] for c in cl); wins = sum(c['pnl'] > 0 for c in cl)
+    core_name = {'SGOV': 'T-bills (SGOV), safe cash', 'QLD': 'Nasdaq 2x fund (QLD)'}
+    out = []
+    w = out.append
+    w('# Paper trading account (practice money, no real orders)')
+    w('')
+    w('Updated: %s ET. Strategy: %s.' % (et_now().strftime('%a %b %d %Y, %H:%M'), L.get('strategy', '?')))
+    w('')
+    w('## Balance')
+    w('')
+    w('| | |')
+    w('|---|---|')
+    w('| Started with (Nov 4) | $%s |' % format(L['start'], ',.2f'))
+    w('| **Worth now** | **$%s** |' % format(eq, ',.2f'))
+    w('| Total gain / loss | %s (%+.1f%%) |' % (money(eq - L['start']), 100 * (eq / L['start'] - 1)))
+    w('')
+    w('## Where the money is')
+    w('')
+    w('| Part | Value | Share |')
+    w('|---|---|---|')
+    for sy, q in L.get('core', {}).items():
+        w('| Main holding: %s | $%s | %.0f%% |' % (core_name.get(sy, sy), format(q * cpx(sy), ',.2f'), 100 * q * cpx(sy) / eq))
+    w('| Short-term stock trades (%d open) | $%s | %.0f%% |' % (len(pos), format(stocks_v, ',.2f'), 100 * stocks_v / eq))
+    w('| Cash | $%s | %.0f%% |' % (format(L['cash'], ',.2f'), 100 * L['cash'] / eq))
+    w('')
+    t = L.get('core_trend')
+    if t:
+        w('Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. '
+          'Right now the trend is **%s**%s.' % ('UP' if t == 'IN' else 'DOWN / too volatile',
+          ' (market volatility %.0f%%, limit 40%%)' % (100 * L['core_vol']) if 'core_vol' in L else ''))
+        w('')
     if pos:
-        print('\n**Open positions**\n\n| Symbol | Shares | Entry | Last | Stop | Days | Open P&L |\n|---|---|---|---|---|---|---|')
-        for s, p in pos.items():
-            last = px.get(s, p['entry'])
-            print('| %s | %.4g | %.2f | %.2f | %.2f | %d | %s |' % (s, p['qty'], p['entry'], last, p['stop'], p.get('days', 0), money(p['qty'] * (last - p['entry']))))
+        w('## Open stock trades')
+        w('')
+        w('| Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |')
+        w('|---|---|---|---|---|---|---|')
+        for sy, p in pos.items():
+            last = px.get(sy, p['entry'])
+            w('| %s | %s | $%.2f | $%.2f | $%.2f | $%.2f | %s |' % (sy, p['date'], p['entry'], last, p.get('target', 0), p['stop'], money(p['qty'] * (last - p['entry']))))
+        w('')
+    w('## Closed trades since Dec 7')
+    w('')
     if cl:
-        print('\n**New-strategy closed trades (latest 10)**\n\n| Symbol | Shares | Entry date | Entry | Exit date | Exit | Reason | P&L |\n|---|---|---|---|---|---|---|---|')
-        for c in cl[-10:]:
-            print('| %s | %.4g | %s | %.2f | %s | %.2f | %s | %s |' % (c['sym'], c['qty'], c['entry_date'], c['entry'], c['exit_date'], c['exit'], c['reason'], money(c['pnl'])))
+        w('%d trades, %d wins (%.0f%%), total %s.' % (len(cl), wins, 100 * wins / len(cl), money(new_pnl)))
+        w('')
+        w('| Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |')
+        w('|---|---|---|---|---|---|---|')
+        for c in reversed(cl):
+            w('| %s | %s | %s | $%.2f | $%.2f | %s | %s |' % (c['sym'], c['entry_date'], c['exit_date'], c['entry'], c['exit'], c['reason'], money(c['pnl'])))
+    else:
+        w('None yet.')
+    w('')
+    w('## Earlier results (old strategy, Nov 4 - Dec 3)')
+    w('')
+    w('%d trades, %d wins, total %s. That strategy was retired.' % (L['prior_trades'], L['prior_wins'], money(L['prior_realized'])))
+    txt = '\n'.join(out) + '\n'
+    print('\n' + txt)
+    if write:
+        open(os.path.join(ROOT, 'trader', 'LEDGER.md'), 'w').write(txt)
 
 
 def money(x):
