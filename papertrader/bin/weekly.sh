@@ -8,7 +8,11 @@ python3 -I bin/portsim.py '{"rank":"mom","tp":0.015,"H":5,"slots":6}' 2>/dev/nul
 echo "--- extended-hours take-profit research (60d 5m, conservative)"
 python3 -I bin/fetch.py ext | tail -1
 CONS=1 python3 -I bin/research_ext.py
-echo "--- live B1 journal"
+echo "--- C1 core check (10y, QLD/T-bills switch + blend with B2 curve)"
+python3 -I bin/fetch.py daily10 | tail -1
+DAILY=daily10 DUMP=data/b2eq.json python3 -I bin/portsim.py '{"rank":"mom","tp":0.015,"H":5,"slots":6}' >/dev/null 2>&1
+python3 -I bin/c1_check.py
+echo "--- live journal"
 [ -f trader/journal.csv ] && python3 -I - <<'P'
 import csv
 r=list(csv.DictReader(open('trader/journal.csv')))

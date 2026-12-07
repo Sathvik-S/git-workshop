@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 kind = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'data', kind)
 os.makedirs(out, exist_ok=True)
-rng, iv = {'daily': ('2y', '1d'), 'intra': ('60d', '5m'), 'ext': ('60d', '5m')}[kind]
+rng, iv = {'daily10': ('10y', '1d'), 'daily': ('2y', '1d'), 'intra': ('60d', '5m'), 'ext': ('60d', '5m')}[kind]
 syms = open(os.path.join(ROOT, 'trader', 'universe.txt')).read().split()
 ok = bad = 0
 for s in syms:

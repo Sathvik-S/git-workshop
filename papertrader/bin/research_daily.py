@@ -9,7 +9,7 @@ import os, json, itertools, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = os.path.join(ROOT, 'data', 'daily')
+D = os.path.join(ROOT, 'data', os.environ.get('DAILY', 'daily'))
 COST = 0.0005  # per side
 
 

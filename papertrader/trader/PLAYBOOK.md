@@ -9,7 +9,21 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: B2 (since 2026-12-07) = B1 + take-profit in every session, 5-day hold, 6 slots
+## Current strategy: C1 (since 2026-12-07) = 80% trend core + 20% B2 satellite
+Why: B2 alone made ~+10%/yr over 10 years, less than simply holding SPY (+12.4%) or QQQ (+17.7%). C1 adds a core that
+captures the index trend with 2x exposure and steps aside into T-bills in downtrends.
+- Core (80% of equity): hold QLD (2x Nasdaq-100) while QQQ is in an uptrend, else SGOV (T-bills).
+  Trend: QQQ close vs its 175-day SMA with a +/-2% band (switch IN above SMA x 1.02, OUT below SMA x 0.98; in between keep
+  the last state). Checked at the 15:45 run. Rebalance to 80% only when off by more than 5%.
+- Satellite (20% of equity): B2 rules below, 6 slots of (20% of equity)/6 each, fractional shares.
+- 10y backtest (2017-2026, bin/c1_check.py): core alone +29.4%/yr DD -38.7%; C1 80/20 +26.5%/yr DD -31.3%;
+  QQQ +17.7%/yr DD -35.6%; SPY +12.4%/yr DD -34.1%. SMA 150-200 all gave +25-30%/yr core (a plateau, not a lucky point);
+  QLD buy-and-hold +27%/yr but DD -64%.
+- Caveats: one decade that favoured the Nasdaq; 2x ETFs decay in choppy markets; the switch whipsaws (core -8% in 2026
+  YTD); in a fast crash the core can lose ~2x the index before the switch fires. Unproven live.
+- State on 2026-12-07: QQQ 654 vs SMA175 697 -> OUT since 2026-11-05, core holds SGOV until QQQ closes above ~711.
+
+## Satellite rules: B2 = B1 + take-profit in every session, 5-day hold, 6 slots
 New market hours from 2026-12-06: Nasdaq / NYSE Arca trade 23/5 (overnight 21:00-04:00, early 04:00-09:30,
 regular 09:30-16:00, late 16:00-20:00 ET). B2 uses them for EXITS only: a take-profit limit at entry x 1.015
 works in every session. Checks: 20:05 ET (after-hours), 09:25 ET (overnight + pre-market), 15:45 run (regular hours).
@@ -43,6 +57,8 @@ Many settings are tried each run, so a slightly better number is usually noise.
 ## Tuning log
 - 2026-12-04: switched A4 (intraday ORB) -> B1 at the user's request to change whatever is needed for a higher win rate.
 - 2026-12-07: B1 -> B2 (take-profit +1.5% in all sessions incl. the new 23/5 hours, hold 5, slots 6): more trades, higher win rate, lower drawdown, similar profit.
+- 2026-12-07: B2 -> C1 (80% QLD/SGOV trend core + 20% B2). User: holding QQQ/VOO beat B2. 10y: C1 +26.5%/yr vs QQQ +17.7%, DD -31% vs -36%.
+  Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
 ## Goal (user, 2026-12-04)
 Aim as close to 100% wins as possible while staying profitable; keep raising the win rate every week.

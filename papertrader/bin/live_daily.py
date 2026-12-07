@@ -1,4 +1,5 @@
-"""Live paper engine for strategy B2 (daily IBS pullback in strong stocks + take-profit in every session).
+"""Live paper engine for strategy C1 = 80% core (QLD 2x Nasdaq while QQQ is in an uptrend, else SGOV T-bills)
++ 20% satellite B2 (daily IBS pullback in strong stocks + take-profit in every session).
 LOCAL PAPER LEDGER ONLY. Never sends a broker order.
 
 usage:
@@ -7,7 +8,7 @@ usage:
   live_daily.py status   # mark open positions to market and print the summary tables
   live_daily.py summary  # summary tables without fetching prices
 
-Rules (B2 since 2026-12-07; B1 + take-profit, 5-day hold, 6 slots; see trader/PLAYBOOK.md):
+Rules (C1 since 2026-12-07: 80% core QLD/SGOV on the QQQ trend + 20% B2 satellite; see trader/PLAYBOOK.md):
   universe: trader/universe.txt (ETFs excluded), price > $10, 20-day avg dollar volume > $20M
   setup:    close > 200-day SMA, today's close < yesterday's close, IBS = (C-L)/(H-L) < 0.10
   rank:     strongest 60-day momentum first; fill free slots (max 6 open), size = equity / 6
@@ -26,7 +27,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(core_w=0.8, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -86,7 +87,7 @@ def load():
     if os.path.exists(LEDGER):
         return json.load(open(LEDGER))
     return dict(start=5000.0, cash=4872.56, prior_realized=-140.39, prior_trades=22, prior_wins=6,
-                positions={}, closed=[], equity_peak=4872.56, strategy='B2')
+                positions={}, closed=[], equity_peak=4872.56, strategy='C1')
 
 
 def save(L):
@@ -109,7 +110,7 @@ def journal(row):
 
 
 def run(dry=False):
-    L = load(); now = et_now(); today = now.date().isoformat()
+    L = load(); now = et_now(); today = os.environ.get('PT_TODAY') or now.date().isoformat()  # PT_TODAY: testing only
     if L.get('last_run') == today and not dry:
         log('already ran today; nothing to do'); return
     spy, _ = bars('SPY')
@@ -126,7 +127,7 @@ def run(dry=False):
         except Exception as e:
             pass
         time.sleep(0.1)
-    log('B1 run %s: fetched %d symbols (SPY %.2f)' % (today, len(data), sd['c']))
+    log('C1 run %s: fetched %d symbols (SPY %.2f)' % (today, len(data), sd['c']))
     cost = CFG['cost']
     # 0) extended-hours take-profits since the last check (overnight / pre-market)
     check(L, save_it=False)
@@ -149,16 +150,11 @@ def run(dry=False):
             x, reason = d['c'], 'time (%d days)' % held
         if x is None:
             continue
-        pnl = p['qty'] * (x * (1 - cost) - p['entry'] * (1 + cost))
-        ret = x / p['entry'] - 1 - 2 * cost
-        L['cash'] += p['qty'] * x * (1 - cost)
-        L['closed'].append(dict(sym=s, qty=p['qty'], entry_date=p['date'], entry=p['entry'], exit_date=today, exit=round(x, 2),
-                                reason=reason, days=held, pnl=round(pnl, 2), ret=round(100 * ret, 2)))
-        journal(['B1', s, p['qty'], p['date'], p['entry'], p['stop'], today, round(x, 2), reason, held, round(pnl, 2), round(100 * ret, 2)])
-        log('EXIT %s x%d @ %.2f (%s) after %d days, P&L %+.2f (%+.2f%%)' % (s, p['qty'], x, reason, held, pnl, 100 * ret))
-        del L['positions'][s]
-    # 2) entries
-    eq = L['cash'] + sum(p['qty'] * (data[s]['c'] if s in data else p['entry']) for s, p in L['positions'].items())
+        close_pos(L, s, x, reason, today)
+    # 2) core: QLD when QQQ is in an uptrend, else SGOV (T-bills); 80% of total equity
+    core_px = core(L, today, data)
+    eq = L['cash'] + core_value(L, core_px) + sum(p['qty'] * (data[s]['c'] if s in data else p['entry']) for s, p in L['positions'].items())
+    # 3) satellite (B2) entries: 20% of total equity split over 6 slots
     L['equity_peak'] = max(L.get('equity_peak', eq), eq)
     free = CFG['slots'] - len(L['positions'])
     cands = []
@@ -171,22 +167,23 @@ def run(dry=False):
     log('signals today: %d (%s); free slots %d' % (len(cands), ', '.join(s for _, s in cands[:12]), free))
     for _, s in cands[:max(free, 0)]:
         d = data[s]; e = d['c']
-        size = min(eq / CFG['slots'], L['cash'])
-        q = int(size / (e * (1 + cost)))
-        if q < 1:
+        size = min((1 - CFG['core_w']) * eq / CFG['slots'], L['cash'])
+        q = round(size / (e * (1 + cost)), 4)   # fractional shares
+        if q * e < 5:
             continue
         stop = round(e - CFG['stop_atr'] * d['atr'], 2)
         L['cash'] -= q * e * (1 + cost)
         L['positions'][s] = dict(qty=q, entry=round(e, 2), date=today, stop=stop, days=0,
                                  target=round(e * (1 + CFG['tp']), 2), checked=int(time.time()), mom=round(100 * d['mom'], 1),
                                  ibs=round(d['ibs'], 3), r2=round(d['r2'], 1))
-        log('ENTRY %s x%d @ %.2f target %.2f stop %.2f (risk to stop $%.0f) | IBS %.2f, RSI2 %.0f, 60d momentum %+.0f%%, %.0f%% above 200d' % (
+        log('ENTRY %s x%.4g @ %.2f target %.2f stop %.2f (risk to stop $%.0f) | IBS %.2f, RSI2 %.0f, 60d momentum %+.0f%%, %.0f%% above 200d' % (
             s, q, e, e * (1 + CFG['tp']), stop, q * (e - stop), d['ibs'], d['r2'], 100 * d['mom'], 100 * (d['c'] / d['s200'] - 1)))
     L['cash'] = round(L['cash'], 2)
     L['last_run'] = today
     if not dry:
         save(L)
-    summary(L, {s: d['c'] for s, d in data.items()})
+    px = {s: d['c'] for s, d in data.items()}; px.update(core_px)
+    summary(L, px)
 
 
 def close_pos(L, s, x, reason, when):
@@ -195,8 +192,8 @@ def close_pos(L, s, x, reason, when):
     L['cash'] = round(L['cash'] + p['qty'] * x * (1 - cost), 2)
     L['closed'].append(dict(sym=s, qty=p['qty'], entry_date=p['date'], entry=p['entry'], exit_date=when, exit=round(x, 2),
                             reason=reason, days=p.get('days', 0), pnl=round(pnl, 2), ret=round(100 * ret, 2)))
-    journal([L.get('strategy', 'B2'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
-    log('EXIT %s x%d @ %.2f (%s), P&L %+.2f (%+.2f%%)' % (s, p['qty'], x, reason, pnl, 100 * ret))
+    journal([L.get('strategy', 'C1'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
+    log('EXIT %s x%.4g @ %.2f (%s), P&L %+.2f (%+.2f%%)' % (s, p['qty'], x, reason, pnl, 100 * ret))
     del L['positions'][s]
 
 
@@ -235,9 +232,57 @@ def check(L=None, save_it=True):
     return n
 
 
+def core_state(L):
+    """Trend state of QQQ: IN after a close > SMA175 x 1.02, OUT after a close < SMA175 x 0.98 (replayed over 1y)."""
+    a, _ = bars('QQQ', '2y'); c = a[:, 4]; n = CFG['core_sma']; b = CFG['core_band']; on = False
+    for i in range(n - 1, len(c)):
+        m = c[i - n + 1:i + 1].mean()
+        if not on and c[i] > m * (1 + b): on = True
+        elif on and c[i] < m * (1 - b): on = False
+    return on, c[-1], c[-n:].mean()
+
+
+def core_value(L, px):
+    return sum(q * px.get(s, 0) for s, q in L.get('core', {}).items())
+
+
+def core(L, today, data):
+    on, qc, m = core_state(L)
+    want = CFG['core_sym'] if on else CFG['cash_sym']
+    px = {}
+    for s in {CFG['core_sym'], CFG['cash_sym']} | set(L.get('core', {})):
+        a, meta = bars(s, '5d'); px[s] = float(a[-1, 4])
+    held = L.setdefault('core', {}); cost = CFG['cost']
+    sat = L['cash'] + sum(p['qty'] * (data[s]['c'] if s in data else p['entry']) for s, p in L['positions'].items())
+    eq = sat + core_value(L, px); target = CFG['core_w'] * eq
+    log('core: QQQ %.2f vs 175-day avg %.2f (%+.1f%%) -> trend %s -> hold %s' % (qc, m, 100 * (qc / m - 1), 'IN' if on else 'OUT', want))
+    for s in list(held):
+        if s != want:
+            v = held[s] * px[s] * (1 - cost); L['cash'] += v
+            L.setdefault('core_log', []).append(dict(date=today, action='SELL', sym=s, qty=held[s], px=px[s], value=round(v, 2)))
+            log('CORE SELL %s x%.4g @ %.2f = $%.2f (trend switch)' % (s, held[s], px[s], v)); del held[s]
+    cur = held.get(want, 0) * px[want]
+    diff = target - cur
+    if abs(diff) > CFG['rebal_tol'] * eq or cur == 0:
+        if diff > 0:
+            buy = min(diff, L['cash']); q = round(buy / (px[want] * (1 + cost)), 4)
+            if q > 0:
+                held[want] = round(held.get(want, 0) + q, 4); L['cash'] -= q * px[want] * (1 + cost)
+                L.setdefault('core_log', []).append(dict(date=today, action='BUY', sym=want, qty=q, px=px[want], value=round(q * px[want], 2)))
+                log('CORE BUY %s x%.4g @ %.2f = $%.2f (target %.0f%% of equity)' % (want, q, px[want], q * px[want], 100 * CFG['core_w']))
+        else:
+            q = round(min(-diff / px[want], held.get(want, 0)), 4)
+            held[want] = round(held[want] - q, 4); L['cash'] += q * px[want] * (1 - cost)
+            L.setdefault('core_log', []).append(dict(date=today, action='TRIM', sym=want, qty=q, px=px[want], value=round(q * px[want], 2)))
+            log('CORE TRIM %s x%.4g @ %.2f (rebalance to %.0f%%)' % (want, q, px[want], 100 * CFG['core_w']))
+    L['core_trend'] = 'IN' if on else 'OUT'
+    L['core_px'] = {k: round(v, 2) for k, v in px.items()}
+    return px
+
+
 def status():
     L = load(); px = {}
-    for s in L['positions']:
+    for s in list(L['positions']) + list(L.get('core', {})):
         try:
             a, m = bars(s, '5d'); px[s] = m.get('regularMarketPrice') or a[-1, 4]
         except Exception:
@@ -254,14 +299,18 @@ def summary(L, px=None):
     real_b1 = sum(c['pnl'] for c in cl)
     wins_b1 = sum(c['pnl'] > 0 for c in cl)
     real = L['prior_realized'] + real_b1
-    eq = L['cash'] + mv
+    cpx = lambda s: px.get(s, L.get('core_px', {}).get(s, 0))
+    cv = sum(q * cpx(s) for s, q in L.get('core', {}).items())
+    eq = L['cash'] + mv + cv
     n = L['prior_trades'] + len(cl); w = L['prior_wins'] + wins_b1
     print('\n**Account summary**\n\n| Item | Amount |\n|---|---|')
     print('| Starting balance | $%.2f |' % L['start'])
     print('| Realized P&L (all time) | %s |' % money(real))
     print('| - of which old breakout strategy (to Dec 3) | %s |' % money(L['prior_realized']))
-    print('| - of which new strategy (B1/B2, from Dec 7) | %s |' % money(real_b1))
-    print('| Open positions (market value) | $%.2f |' % mv)
+    print('| - of which new strategy (C1, from Dec 7) | %s |' % money(real_b1))
+    for s, q in L.get('core', {}).items():
+        print('| Core holding: %s x%.4g (QQQ trend %s) | $%.2f |' % (s, q, L.get('core_trend', '?'), q * cpx(s)))
+    print('| B2 open positions (market value) | $%.2f |' % mv)
     print('| Open P&L (unrealized) | %s |' % money(upnl))
     print('| Cash | $%.2f |' % L['cash'])
     print('| **Total balance (cash + positions)** | **$%.2f** |' % eq)
@@ -272,11 +321,11 @@ def summary(L, px=None):
         print('\n**Open positions**\n\n| Symbol | Shares | Entry | Last | Stop | Days | Open P&L |\n|---|---|---|---|---|---|---|')
         for s, p in pos.items():
             last = px.get(s, p['entry'])
-            print('| %s | %d | %.2f | %.2f | %.2f | %d | %s |' % (s, p['qty'], p['entry'], last, p['stop'], p.get('days', 0), money(p['qty'] * (last - p['entry']))))
+            print('| %s | %.4g | %.2f | %.2f | %.2f | %d | %s |' % (s, p['qty'], p['entry'], last, p['stop'], p.get('days', 0), money(p['qty'] * (last - p['entry']))))
     if cl:
         print('\n**New-strategy closed trades (latest 10)**\n\n| Symbol | Shares | Entry date | Entry | Exit date | Exit | Reason | P&L |\n|---|---|---|---|---|---|---|---|')
         for c in cl[-10:]:
-            print('| %s | %d | %s | %.2f | %s | %.2f | %s | %s |' % (c['sym'], c['qty'], c['entry_date'], c['entry'], c['exit_date'], c['exit'], c['reason'], money(c['pnl'])))
+            print('| %s | %.4g | %s | %.2f | %s | %.2f | %s | %s |' % (c['sym'], c['qty'], c['entry_date'], c['entry'], c['exit_date'], c['exit'], c['reason'], money(c['pnl'])))
 
 
 def money(x):
