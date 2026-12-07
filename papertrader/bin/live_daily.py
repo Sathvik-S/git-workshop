@@ -27,7 +27,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(core_w=0.8, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(core_w=0.8, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -87,7 +87,7 @@ def load():
     if os.path.exists(LEDGER):
         return json.load(open(LEDGER))
     return dict(start=5000.0, cash=4872.56, prior_realized=-140.39, prior_trades=22, prior_wins=6,
-                positions={}, closed=[], equity_peak=4872.56, strategy='C1')
+                positions={}, closed=[], equity_peak=4872.56, strategy='C2')
 
 
 def save(L):
@@ -192,7 +192,7 @@ def close_pos(L, s, x, reason, when):
     L['cash'] = round(L['cash'] + p['qty'] * x * (1 - cost), 2)
     L['closed'].append(dict(sym=s, qty=p['qty'], entry_date=p['date'], entry=p['entry'], exit_date=when, exit=round(x, 2),
                             reason=reason, days=p.get('days', 0), pnl=round(pnl, 2), ret=round(100 * ret, 2)))
-    journal([L.get('strategy', 'C1'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
+    journal([L.get('strategy', 'C2'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
     log('EXIT %s x%.4g @ %.2f (%s), P&L %+.2f (%+.2f%%)' % (s, p['qty'], x, reason, pnl, 100 * ret))
     del L['positions'][s]
 
@@ -239,7 +239,11 @@ def core_state(L):
         m = c[i - n + 1:i + 1].mean()
         if not on and c[i] > m * (1 + b): on = True
         elif on and c[i] < m * (1 - b): on = False
-    return on, c[-1], c[-n:].mean()
+    r = c[-CFG['vol_lb']:] / c[-CFG['vol_lb'] - 1:-1] - 1
+    vol = float(np.std(r) * np.sqrt(252))
+    L['core_vol'] = round(vol, 3)
+    # crash guard: stay in T-bills while QQQ's 10-day volatility is extreme, even in an uptrend
+    return on and vol < CFG['vol_max'], c[-1], c[-n:].mean()
 
 
 def core_value(L, px):
@@ -255,7 +259,7 @@ def core(L, today, data):
     held = L.setdefault('core', {}); cost = CFG['cost']
     sat = L['cash'] + sum(p['qty'] * (data[s]['c'] if s in data else p['entry']) for s, p in L['positions'].items())
     eq = sat + core_value(L, px); target = CFG['core_w'] * eq
-    log('core: QQQ %.2f vs 175-day avg %.2f (%+.1f%%) -> trend %s -> hold %s' % (qc, m, 100 * (qc / m - 1), 'IN' if on else 'OUT', want))
+    log('core: QQQ %.2f vs 175-day avg %.2f (%+.1f%%), 10-day vol %.0f%% (max %.0f%%) -> %s -> hold %s' % (qc, m, 100 * (qc / m - 1), 100 * L['core_vol'], 100 * CFG['vol_max'], 'IN' if on else 'OUT', want))
     for s in list(held):
         if s != want:
             v = held[s] * px[s] * (1 - cost); L['cash'] += v
@@ -307,7 +311,7 @@ def summary(L, px=None):
     print('| Starting balance | $%.2f |' % L['start'])
     print('| Realized P&L (all time) | %s |' % money(real))
     print('| - of which old breakout strategy (to Dec 3) | %s |' % money(L['prior_realized']))
-    print('| - of which new strategy (C1, from Dec 7) | %s |' % money(real_b1))
+    print('| - of which new strategy (C1/C2, from Dec 7) | %s |' % money(real_b1))
     for s, q in L.get('core', {}).items():
         print('| Core holding: %s x%.4g (QQQ trend %s) | $%.2f |' % (s, q, L.get('core_trend', '?'), q * cpx(s)))
     print('| B2 open positions (market value) | $%.2f |' % mv)

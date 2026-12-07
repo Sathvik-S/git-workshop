@@ -19,11 +19,12 @@ for i in range(st, len(days) - 1):
     m = q[i - 174:i + 1].mean()
     if q[i] > m * 1.02: on = True
     elif q[i] < m * 0.98: on = False
-    core.append(core[-1] * ((1 + L[days[i + 1]] / L[days[i]] - 1) if on else 1 + 0.03 / 252))
+    vol = np.std(q[i - 9:i + 1] / q[i - 10:i] - 1) * np.sqrt(252)  # crash guard (C2): 10-day vol < 40%
+    core.append(core[-1] * ((1 + L[days[i + 1]] / L[days[i]] - 1) if on and vol < 0.40 else 1 + 0.03 / 252))
 print('trend now:', 'IN' if on else 'OUT', 'QQQ %.2f SMA175 %.2f' % (q[-1], q[-175:].mean()))
 d0 = days[st:]
 rep('SPY buy&hold', [S[d] for d in d0]); rep('QQQ buy&hold', [Q[d] for d in d0])
-c = rep('Core: QLD/T-bills switch', core)
+c = rep('Core: QLD/T-bills switch + vol guard', core)
 p = os.path.join(ROOT, 'data', 'b2eq.json')
 if os.path.exists(p):
     b = {t // 86400: v for t, v in json.load(open(p))}

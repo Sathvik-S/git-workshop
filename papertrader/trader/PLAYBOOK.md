@@ -9,7 +9,18 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C1 (since 2026-12-07) = 80% trend core + 20% B2 satellite
+## Current strategy: C2 (since 2026-12-07) = C1 + volatility crash guard on the core
+Core holds QLD only while the QQQ trend is IN (rule below) AND QQQ's 10-day volatility (annualized) is under 40%;
+otherwise SGOV. Leveraged ETFs lose most in fast, violent markets; this steps aside when the market gets violent.
+- 10y (bin/c1_check.py): core +33.3%/yr DD -28.3% (was +29.4% / -38.7%); C2 80/20 blend +29.6%/yr DD -23.7%
+  (C1 was +26.5% / -31.3%). QQQ +17.7% / -35.6%, SPY +12.4% / -34.1%.
+- Robustness (bin/core_ideas.py): 10-day lookback with thresholds 35/40/45% all >= the plain core in every column
+  (full 10y, each 5y half). Honest caveat: most of the gain comes from one event (Feb-Mar 2020 crash); in the second
+  5y half the guard changed little (+25.1% -> +25.1%, same DD). Adopted as a risk control, not a profit engine.
+- Ideas tested 2026-12-07 and rejected: SMA50>SMA200 dual filter (worse), GLD/TLT instead of T-bills when OUT
+  (deeper drawdowns), TQQQ (more return but DD -53%), band 1% or 3% (worse).
+
+## C1 (base of C2): 80% trend core + 20% B2 satellite
 Why: B2 alone made ~+10%/yr over 10 years, less than simply holding SPY (+12.4%) or QQQ (+17.7%). C1 adds a core that
 captures the index trend with 2x exposure and steps aside into T-bills in downtrends.
 - Core (80% of equity): hold QLD (2x Nasdaq-100) while QQQ is in an uptrend, else SGOV (T-bills).
@@ -58,6 +69,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-04: switched A4 (intraday ORB) -> B1 at the user's request to change whatever is needed for a higher win rate.
 - 2026-12-07: B1 -> B2 (take-profit +1.5% in all sessions incl. the new 23/5 hours, hold 5, slots 6): more trades, higher win rate, lower drawdown, similar profit.
 - 2026-12-07: B2 -> C1 (80% QLD/SGOV trend core + 20% B2). User: holding QQQ/VOO beat B2. 10y: C1 +26.5%/yr vs QQQ +17.7%, DD -31% vs -36%.
+- 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
 ## Goal (user, 2026-12-04 / 12-07)
