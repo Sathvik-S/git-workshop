@@ -8,3 +8,6 @@
 2026-12-07 15:48:01 ENTRY ROP x0.3318 @ 489.08 target 496.41 stop 451.42 (risk to stop $12) | IBS 0.03, RSI2 51, 60d momentum +26%, 29% above 200d
 2026-12-07 15:48:01 ENTRY OKTA x0.7891 @ 205.63 target 208.71 stop 148.69 (risk to stop $45) | IBS 0.00, RSI2 20, 60d momentum +24%, 49% above 200d
 2026-12-07 15:48:01 ENTRY COST x0.1479 @ 1097.47 target 1113.93 stop 1040.95 (risk to stop $8) | IBS 0.08, RSI2 49, 60d momentum +21%, 12% above 200d
+2026-12-07 20:05:43 EXIT ZS x0.5936 @ 277.47 (hit profit target (+1.5%, after-hours 17:25 ET)), P&L +2.28 (+1.40%)
+2026-12-07 20:05:45 EXIT OKTA x0.7891 @ 208.71 (hit profit target (+1.5%, after-hours 16:10 ET)), P&L +2.27 (+1.40%)
+2026-12-07 20:05:45 extended-hours check: 2 take-profit fill(s); 4 position(s) open
