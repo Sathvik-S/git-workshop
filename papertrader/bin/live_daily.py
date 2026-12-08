@@ -242,8 +242,13 @@ def core_state(L):
     r = c[-CFG['vol_lb']:] / c[-CFG['vol_lb'] - 1:-1] - 1
     vol = float(np.std(r) * np.sqrt(252))
     L['core_vol'] = round(vol, 3)
+    L['core_trend_raw'] = bool(on)
     # crash guard: stay in T-bills while QQQ's 10-day volatility is extreme, even in an uptrend
     return on and vol < CFG['vol_max'], c[-1], c[-n:].mean()
+
+
+def core_state_trend_up(L):
+    return L.get('core_trend_raw', False)
 
 
 def core_value(L, px):
@@ -334,7 +339,7 @@ def summary(L, px=None, write=True):
     t = L.get('core_trend')
     if t:
         w('Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. '
-          'Right now the trend is **%s**%s.' % ('UP' if t == 'IN' else 'DOWN / too volatile',
+          'Right now: **%s**%s.' % ('trend UP and calm -> holding the Nasdaq fund' if t == 'IN' else ('market too volatile -> holding T-bills' if L.get('core_vol', 0) >= CFG['vol_max'] and core_state_trend_up(L) else 'trend DOWN -> holding T-bills'),
           ' (market volatility %.0f%%, limit 40%%)' % (100 * L['core_vol']) if 'core_vol' in L else ''))
         w('')
     if pos:

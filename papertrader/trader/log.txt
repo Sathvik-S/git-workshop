@@ -12,3 +12,14 @@
 2026-12-07 20:05:45 EXIT OKTA x0.7891 @ 208.71 (hit profit target (+1.5%, after-hours 16:10 ET)), P&L +2.27 (+1.40%)
 2026-12-07 20:05:45 extended-hours check: 2 take-profit fill(s); 4 position(s) open
 2026-12-08 09:25:37 extended-hours check: 0 take-profit fill(s); 4 position(s) open
+2026-12-08 15:47:28 C2 run 2026-12-08: fetched 253 symbols (SPY 724.85)
+2026-12-08 15:47:29 EXIT ACN x0.6526 @ 252.37 (hit profit target (+1.5%)), P&L +2.26 (+1.40%)
+2026-12-08 15:47:29 EXIT DOCU x1.838 @ 89.60 (hit profit target (+1.5%)), P&L +2.26 (+1.40%)
+2026-12-08 15:47:29 EXIT ROP x0.3318 @ 496.41 (hit profit target (+1.5%)), P&L +2.27 (+1.40%)
+2026-12-08 15:47:30 core: QQQ 649.97 vs 175-day avg 698.38 (-6.9%), 10-day vol 26% (max 40%) -> OUT -> hold SGOV
+2026-12-08 15:47:30 signals today: 5 (LLY, GILD, NXPI, TGT, PFE); free slots 5
+2026-12-08 15:47:30 ENTRY LLY x0.114 @ 1426.43 target 1447.83 stop 1310.26 (risk to stop $13) | IBS 0.03, RSI2 71, 60d momentum +25%, 25% above 200d
+2026-12-08 15:47:30 ENTRY GILD x0.9519 @ 170.81 target 173.37 stop 158.83 (risk to stop $11) | IBS 0.05, RSI2 18, 60d momentum +17%, 19% above 200d
+2026-12-08 15:47:30 ENTRY NXPI x0.6369 @ 255.30 target 259.13 stop 210.28 (risk to stop $29) | IBS 0.08, RSI2 21, 60d momentum +14%, 2% above 200d
+2026-12-08 15:47:30 ENTRY TGT x0.9347 @ 173.96 target 176.57 stop 158.84 (risk to stop $14) | IBS 0.03, RSI2 24, 60d momentum +10%, 23% above 200d
+2026-12-08 15:47:30 ENTRY PFE x5.655 @ 28.75 target 29.19 stop 26.92 (risk to stop $10) | IBS 0.05, RSI2 47, 60d momentum +4%, 6% above 200d

@@ -1,57 +1,81 @@
 {
  "start": 5000.0,
- "cash": 329.59,
+ "cash": 10.04,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
  "positions": {
-  "ACN": {
-   "qty": 0.6526,
-   "entry": 248.65,
-   "date": "2026-12-07",
-   "stop": 214.57,
-   "days": 0,
-   "target": 252.37,
-   "checked": 1796737872,
-   "mom": 35.2,
-   "ibs": 0.023,
-   "r2": 48.1
-  },
-  "DOCU": {
-   "qty": 1.8383,
-   "entry": 88.28,
-   "date": "2026-12-07",
-   "stop": 73.12,
-   "days": 0,
-   "target": 89.6,
-   "checked": 1796738700,
-   "mom": 34.5,
-   "ibs": 0.036,
-   "r2": 83.8
-  },
-  "ROP": {
-   "qty": 0.3318,
-   "entry": 489.08,
-   "date": "2026-12-07",
-   "stop": 451.42,
-   "days": 0,
-   "target": 496.41,
-   "checked": 1796685916,
-   "mom": 25.9,
-   "ibs": 0.03,
-   "r2": 50.6
-  },
   "COST": {
    "qty": 0.1479,
    "entry": 1097.47,
    "date": "2026-12-07",
    "stop": 1040.95,
-   "days": 0,
+   "days": 1,
    "target": 1113.93,
-   "checked": 1796734500,
+   "checked": 1796762846,
    "mom": 21.3,
    "ibs": 0.078,
    "r2": 48.7
+  },
+  "LLY": {
+   "qty": 0.114,
+   "entry": 1426.43,
+   "date": "2026-12-08",
+   "stop": 1310.26,
+   "days": 0,
+   "target": 1447.83,
+   "checked": 1796762850,
+   "mom": 25.3,
+   "ibs": 0.034,
+   "r2": 71.1
+  },
+  "GILD": {
+   "qty": 0.9519,
+   "entry": 170.81,
+   "date": "2026-12-08",
+   "stop": 158.83,
+   "days": 0,
+   "target": 173.37,
+   "checked": 1796762850,
+   "mom": 16.7,
+   "ibs": 0.055,
+   "r2": 17.8
+  },
+  "NXPI": {
+   "qty": 0.6369,
+   "entry": 255.3,
+   "date": "2026-12-08",
+   "stop": 210.28,
+   "days": 0,
+   "target": 259.13,
+   "checked": 1796762850,
+   "mom": 13.9,
+   "ibs": 0.083,
+   "r2": 21.0
+  },
+  "TGT": {
+   "qty": 0.9347,
+   "entry": 173.96,
+   "date": "2026-12-08",
+   "stop": 158.84,
+   "days": 0,
+   "target": 176.57,
+   "checked": 1796762850,
+   "mom": 9.6,
+   "ibs": 0.03,
+   "r2": 23.7
+  },
+  "PFE": {
+   "qty": 5.6547,
+   "entry": 28.75,
+   "date": "2026-12-08",
+   "stop": 26.92,
+   "days": 0,
+   "target": 29.19,
+   "checked": 1796762850,
+   "mom": 3.7,
+   "ibs": 0.051,
+   "r2": 47.3
   }
  },
  "closed": [
@@ -78,11 +102,47 @@
    "days": 0,
    "pnl": 2.27,
    "ret": 1.4
+  },
+  {
+   "sym": "ACN",
+   "qty": 0.6526,
+   "entry_date": "2026-12-07",
+   "entry": 248.65,
+   "exit_date": "2026-12-08",
+   "exit": 252.37,
+   "reason": "hit profit target (+1.5%)",
+   "days": 1,
+   "pnl": 2.26,
+   "ret": 1.4
+  },
+  {
+   "sym": "DOCU",
+   "qty": 1.8383,
+   "entry_date": "2026-12-07",
+   "entry": 88.28,
+   "exit_date": "2026-12-08",
+   "exit": 89.6,
+   "reason": "hit profit target (+1.5%)",
+   "days": 1,
+   "pnl": 2.26,
+   "ret": 1.4
+  },
+  {
+   "sym": "ROP",
+   "qty": 0.3318,
+   "entry_date": "2026-12-07",
+   "entry": 489.08,
+   "exit_date": "2026-12-08",
+   "exit": 496.41,
+   "reason": "hit profit target (+1.5%)",
+   "days": 1,
+   "pnl": 2.27,
+   "ret": 1.4
   }
  ],
- "equity_peak": 4872.56,
+ "equity_peak": 4880.466072891236,
  "strategy": "C2",
- "core_vol": 0.427,
+ "core_vol": 0.263,
  "core": {
   "SGOV": 38.7749
  },
@@ -98,8 +158,8 @@
  ],
  "core_trend": "OUT",
  "core_px": {
-  "SGOV": 100.48,
-  "QLD": 69.97
+  "SGOV": 100.49,
+  "QLD": 71.34
  },
- "last_run": "2026-12-07"
+ "last_run": "2026-12-08"
 }
