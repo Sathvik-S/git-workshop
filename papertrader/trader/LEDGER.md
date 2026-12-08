@@ -1,21 +1,21 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Tue Dec 08 2026, 09:25 ET. Strategy: C2.
+Updated: Tue Dec 08 2026, 12:05 ET. Strategy: C2.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,874.84** |
-| Total gain / loss | -$125.16 (-2.5%) |
+| **Worth now** | **$4,879.24** |
+| Total gain / loss | -$120.76 (-2.4%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,896.10 | 80% |
-| Short-term stock trades (4 open) | $649.15 | 13% |
+| Main holding: T-bills (SGOV), safe cash | $3,896.33 | 80% |
+| Short-term stock trades (4 open) | $653.31 | 13% |
 | Cash | $329.59 | 7% |
 
 Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now the trend is **DOWN / too volatile** (market volatility 43%, limit 40%).
@@ -24,10 +24,10 @@ Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T
 
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
-| ACN | 2026-12-07 | $248.65 | $248.65 | $252.37 | $214.57 | +$0.00 |
-| DOCU | 2026-12-07 | $88.28 | $88.28 | $89.60 | $73.12 | +$0.00 |
-| ROP | 2026-12-07 | $489.08 | $489.08 | $496.41 | $451.42 | +$0.00 |
-| COST | 2026-12-07 | $1097.47 | $1097.47 | $1113.93 | $1040.95 | +$0.00 |
+| ACN | 2026-12-07 | $248.65 | $252.74 | $252.37 | $214.57 | +$2.67 |
+| DOCU | 2026-12-07 | $88.28 | $89.01 | $89.60 | $73.12 | +$1.34 |
+| ROP | 2026-12-07 | $489.08 | $493.52 | $496.41 | $451.42 | +$1.47 |
+| COST | 2026-12-07 | $1097.47 | $1088.57 | $1113.93 | $1040.95 | -$1.32 |
 
 ## Closed trades since Dec 7
 

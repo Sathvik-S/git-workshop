@@ -284,14 +284,18 @@ def core(L, today, data):
     return px
 
 
-def status():
-    L = load(); px = {}
+def live_px(L):
+    px = {}
     for s in list(L['positions']) + list(L.get('core', {})):
         try:
             a, m = bars(s, '5d'); px[s] = m.get('regularMarketPrice') or a[-1, 4]
         except Exception:
             pass
-    summary(L, px)
+    return px
+
+
+def status():
+    L = load(); summary(L, live_px(L))
 
 
 def summary(L, px=None, write=True):
@@ -372,7 +376,7 @@ if __name__ == '__main__':
     if cmd == 'run':
         run(dry='--dry' in sys.argv)
     elif cmd == 'check':
-        L = load(); check(L); summary(L)
+        L = load(); check(L); summary(L, live_px(L))
     elif cmd == 'status':
         status()
     else:
