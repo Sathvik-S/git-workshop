@@ -1,6 +1,6 @@
 {
  "start": 5000.0,
- "cash": 10.04,
+ "cash": 339.98,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
@@ -12,7 +12,7 @@
    "stop": 1040.95,
    "days": 1,
    "target": 1113.93,
-   "checked": 1796762846,
+   "checked": 1796777726,
    "mom": 21.3,
    "ibs": 0.078,
    "r2": 48.7
@@ -24,7 +24,7 @@
    "stop": 1310.26,
    "days": 0,
    "target": 1447.83,
-   "checked": 1796762850,
+   "checked": 1796777727,
    "mom": 25.3,
    "ibs": 0.034,
    "r2": 71.1
@@ -36,7 +36,7 @@
    "stop": 158.83,
    "days": 0,
    "target": 173.37,
-   "checked": 1796762850,
+   "checked": 1796775047,
    "mom": 16.7,
    "ibs": 0.055,
    "r2": 17.8
@@ -48,34 +48,10 @@
    "stop": 210.28,
    "days": 0,
    "target": 259.13,
-   "checked": 1796762850,
+   "checked": 1796763611,
    "mom": 13.9,
    "ibs": 0.083,
    "r2": 21.0
-  },
-  "TGT": {
-   "qty": 0.9347,
-   "entry": 173.96,
-   "date": "2026-12-08",
-   "stop": 158.84,
-   "days": 0,
-   "target": 176.57,
-   "checked": 1796762850,
-   "mom": 9.6,
-   "ibs": 0.03,
-   "r2": 23.7
-  },
-  "PFE": {
-   "qty": 5.6547,
-   "entry": 28.75,
-   "date": "2026-12-08",
-   "stop": 26.92,
-   "days": 0,
-   "target": 29.19,
-   "checked": 1796762850,
-   "mom": 3.7,
-   "ibs": 0.051,
-   "r2": 47.3
   }
  },
  "closed": [
@@ -138,6 +114,30 @@
    "days": 1,
    "pnl": 2.27,
    "ret": 1.4
+  },
+  {
+   "sym": "TGT",
+   "qty": 0.9347,
+   "entry_date": "2026-12-08",
+   "entry": 173.96,
+   "exit_date": "2026-12-08",
+   "exit": 176.57,
+   "reason": "hit profit target (+1.5%, after-hours 16:10 ET)",
+   "days": 0,
+   "pnl": 2.28,
+   "ret": 1.4
+  },
+  {
+   "sym": "PFE",
+   "qty": 5.6547,
+   "entry_date": "2026-12-08",
+   "entry": 28.75,
+   "exit_date": "2026-12-08",
+   "exit": 29.19,
+   "reason": "hit profit target (+1.5%, after-hours 16:55 ET)",
+   "days": 0,
+   "pnl": 2.32,
+   "ret": 1.43
   }
  ],
  "equity_peak": 4880.466072891236,

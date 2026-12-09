@@ -23,3 +23,6 @@
 2026-12-08 15:47:30 ENTRY NXPI x0.6369 @ 255.30 target 259.13 stop 210.28 (risk to stop $29) | IBS 0.08, RSI2 21, 60d momentum +14%, 2% above 200d
 2026-12-08 15:47:30 ENTRY TGT x0.9347 @ 173.96 target 176.57 stop 158.84 (risk to stop $14) | IBS 0.03, RSI2 24, 60d momentum +10%, 23% above 200d
 2026-12-08 15:47:30 ENTRY PFE x5.655 @ 28.75 target 29.19 stop 26.92 (risk to stop $10) | IBS 0.05, RSI2 47, 60d momentum +4%, 6% above 200d
+2026-12-08 20:05:36 EXIT TGT x0.9347 @ 176.57 (hit profit target (+1.5%, after-hours 16:10 ET)), P&L +2.28 (+1.40%)
+2026-12-08 20:05:36 EXIT PFE x5.655 @ 29.19 (hit profit target (+1.5%, after-hours 16:55 ET)), P&L +2.32 (+1.43%)
+2026-12-08 20:05:36 extended-hours check: 2 take-profit fill(s); 4 position(s) open
