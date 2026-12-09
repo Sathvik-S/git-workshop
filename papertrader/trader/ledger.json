@@ -1,6 +1,6 @@
 {
  "start": 5000.0,
- "cash": 339.98,
+ "cash": 342.08,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
@@ -10,9 +10,9 @@
    "entry": 1097.47,
    "date": "2026-12-07",
    "stop": 1040.95,
-   "days": 1,
+   "days": 2,
    "target": 1113.93,
-   "checked": 1796825952,
+   "checked": 1796849259,
    "mom": 21.3,
    "ibs": 0.078,
    "r2": 48.7
@@ -22,9 +22,9 @@
    "entry": 1426.43,
    "date": "2026-12-08",
    "stop": 1310.26,
-   "days": 0,
+   "days": 1,
    "target": 1447.83,
-   "checked": 1796826318,
+   "checked": 1796849263,
    "mom": 25.3,
    "ibs": 0.034,
    "r2": 71.1
@@ -34,24 +34,24 @@
    "entry": 170.81,
    "date": "2026-12-08",
    "stop": 158.83,
-   "days": 0,
+   "days": 1,
    "target": 173.37,
-   "checked": 1796824800,
+   "checked": 1796849265,
    "mom": 16.7,
    "ibs": 0.055,
    "r2": 17.8
   },
-  "NXPI": {
-   "qty": 0.6369,
-   "entry": 255.3,
-   "date": "2026-12-08",
-   "stop": 210.28,
+  "OKTA": {
+   "qty": 0.7797,
+   "entry": 208.77,
+   "date": "2026-12-09",
+   "stop": 149.82,
    "days": 0,
-   "target": 259.13,
-   "checked": 1796820815,
-   "mom": 13.9,
-   "ibs": 0.083,
-   "r2": 21.0
+   "target": 211.9,
+   "checked": 1796849267,
+   "mom": 9.6,
+   "ibs": 0.034,
+   "r2": 30.7
   }
  },
  "closed": [
@@ -138,11 +138,23 @@
    "days": 0,
    "pnl": 2.32,
    "ret": 1.43
+  },
+  {
+   "sym": "NXPI",
+   "qty": 0.6369,
+   "entry_date": "2026-12-08",
+   "entry": 255.3,
+   "exit_date": "2026-12-09",
+   "exit": 259.13,
+   "reason": "hit profit target (+1.5%)",
+   "days": 1,
+   "pnl": 2.28,
+   "ret": 1.4
   }
  ],
- "equity_peak": 4880.466072891236,
+ "equity_peak": 4885.782615642548,
  "strategy": "C2",
- "core_vol": 0.263,
+ "core_vol": 0.242,
  "core": {
   "SGOV": 38.7749
  },
@@ -158,8 +170,9 @@
  ],
  "core_trend": "OUT",
  "core_px": {
-  "SGOV": 100.49,
-  "QLD": 71.34
+  "QLD": 70.87,
+  "SGOV": 100.5
  },
- "last_run": "2026-12-08"
+ "last_run": "2026-12-09",
+ "core_trend_raw": false
 }
