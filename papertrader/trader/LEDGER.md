@@ -1,21 +1,21 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Wed Dec 09 2026, 09:25 ET. Strategy: C2.
+Updated: Wed Dec 09 2026, 12:05 ET. Strategy: C2.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,885.34** |
-| Total gain / loss | -$114.66 (-2.3%) |
+| **Worth now** | **$4,884.74** |
+| Total gain / loss | -$115.26 (-2.3%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,896.49 | 80% |
-| Short-term stock trades (4 open) | $648.87 | 13% |
+| Main holding: T-bills (SGOV), safe cash | $3,896.64 | 80% |
+| Short-term stock trades (4 open) | $648.11 | 13% |
 | Cash | $339.98 | 7% |
 
 Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 26%, limit 40%).
@@ -24,10 +24,10 @@ Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T
 
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
-| COST | 2026-12-07 | $1097.47 | $1085.86 | $1113.93 | $1040.95 | -$1.72 |
-| LLY | 2026-12-08 | $1426.43 | $1424.10 | $1447.83 | $1310.26 | -$0.27 |
-| GILD | 2026-12-08 | $170.81 | $171.72 | $173.37 | $158.83 | +$0.87 |
-| NXPI | 2026-12-08 | $255.30 | $255.08 | $259.13 | $210.28 | -$0.14 |
+| COST | 2026-12-07 | $1097.47 | $1081.07 | $1113.93 | $1040.95 | -$2.43 |
+| LLY | 2026-12-08 | $1426.43 | $1410.24 | $1447.83 | $1310.26 | -$1.85 |
+| GILD | 2026-12-08 | $170.81 | $171.62 | $173.37 | $158.83 | +$0.77 |
+| NXPI | 2026-12-08 | $255.30 | $257.64 | $259.13 | $210.28 | +$1.49 |
 
 ## Closed trades since Dec 7
 
