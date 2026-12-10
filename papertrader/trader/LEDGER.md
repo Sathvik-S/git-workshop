@@ -1,40 +1,43 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Thu Dec 10 2026, 12:05 ET. Strategy: C2.
+Updated: Thu Dec 10 2026, 15:47 ET. Strategy: C2.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,873.58** |
-| Total gain / loss | -$126.42 (-2.5%) |
+| **Worth now** | **$4,878.50** |
+| Total gain / loss | -$121.50 (-2.4%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
 | Main holding: T-bills (SGOV), safe cash | $3,897.27 | 80% |
-| Short-term stock trades (4 open) | $634.24 | 13% |
-| Cash | $342.08 | 7% |
+| Short-term stock trades (6 open) | $961.88 | 20% |
+| Cash | $19.35 | 0% |
 
-Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 24%, limit 40%).
+Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 28%, limit 40%).
 
 ## Open stock trades
 
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
-| COST | 2026-12-07 | $1097.47 | $1071.93 | $1113.93 | $1040.95 | -$3.78 |
-| LLY | 2026-12-08 | $1426.43 | $1383.57 | $1447.83 | $1310.26 | -$4.89 |
-| GILD | 2026-12-08 | $170.81 | $170.12 | $173.37 | $158.83 | -$0.66 |
-| OKTA | 2026-12-09 | $208.77 | $200.12 | $211.90 | $149.82 | -$6.74 |
+| COST | 2026-12-07 | $1097.47 | $1062.81 | $1113.93 | $1040.95 | -$5.13 |
+| LLY | 2026-12-08 | $1426.43 | $1368.31 | $1447.83 | $1310.26 | -$6.63 |
+| GILD | 2026-12-08 | $170.81 | $169.22 | $173.37 | $158.83 | -$1.51 |
+| ZS | 2026-12-10 | $262.21 | $262.21 | $266.15 | $201.54 | +$0.00 |
+| RCL | 2026-12-10 | $326.30 | $326.30 | $331.20 | $298.26 | +$0.00 |
+| ROP | 2026-12-10 | $472.66 | $472.66 | $479.75 | $435.59 | +$0.00 |
 
 ## Closed trades since Dec 7
 
-8 trades, 8 wins (100%), total +$18.22.
+9 trades, 9 wins (100%), total +$20.50.
 
 | Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |
 |---|---|---|---|---|---|---|
+| OKTA | 2026-12-09 | 2026-12-10 | $208.77 | $211.90 | hit profit target (+1.5%) | +$2.28 |
 | NXPI | 2026-12-08 | 2026-12-09 | $255.30 | $259.13 | hit profit target (+1.5%) | +$2.28 |
 | PFE | 2026-12-08 | 2026-12-08 | $28.75 | $29.19 | hit profit target (+1.5%, after-hours 16:55 ET) | +$2.32 |
 | TGT | 2026-12-08 | 2026-12-08 | $173.96 | $176.57 | hit profit target (+1.5%, after-hours 16:10 ET) | +$2.28 |
