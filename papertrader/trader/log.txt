@@ -32,3 +32,4 @@
 2026-12-09 15:47:47 core: QQQ 647.87 vs 175-day avg 698.79 (-7.3%), 10-day vol 24% (max 40%) -> OUT -> hold SGOV
 2026-12-09 15:47:47 signals today: 1 (OKTA); free slots 3
 2026-12-09 15:47:47 ENTRY OKTA x0.7797 @ 208.77 target 211.90 stop 149.82 (risk to stop $46) | IBS 0.03, RSI2 31, 60d momentum +10%, 50% above 200d
+2026-12-09 20:05:46 extended-hours check: 0 take-profit fill(s); 4 position(s) open
