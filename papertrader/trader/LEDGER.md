@@ -1,41 +1,43 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Fri Dec 11 2026, 12:05 ET. Strategy: C2.
+Updated: Fri Dec 11 2026, 15:47 ET. Strategy: C2.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,884.85** |
-| Total gain / loss | -$115.15 (-2.3%) |
+| **Worth now** | **$4,882.39** |
+| Total gain / loss | -$117.61 (-2.4%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,898.70 | 80% |
-| Short-term stock trades (5 open) | $801.91 | 16% |
-| Cash | $184.24 | 4% |
+| Main holding: T-bills (SGOV), safe cash | $3,898.82 | 80% |
+| Short-term stock trades (6 open) | $959.93 | 20% |
+| Cash | $23.64 | 0% |
 
-Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 28%, limit 40%).
+Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 26%, limit 40%).
 
 ## Open stock trades
 
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
-| COST | 2026-12-07 | $1097.47 | $1060.72 | $1113.93 | $1040.95 | -$5.43 |
-| LLY | 2026-12-08 | $1426.43 | $1385.75 | $1447.83 | $1310.26 | -$4.64 |
-| GILD | 2026-12-08 | $170.81 | $169.68 | $173.37 | $158.83 | -$1.08 |
-| ZS | 2026-12-10 | $262.21 | $263.83 | $266.15 | $201.54 | +$1.00 |
-| ROP | 2026-12-10 | $472.66 | $471.04 | $479.75 | $435.59 | -$0.56 |
+| COST | 2026-12-07 | $1097.47 | $1055.76 | $1113.93 | $1040.95 | -$6.17 |
+| LLY | 2026-12-08 | $1426.43 | $1377.49 | $1447.83 | $1310.26 | -$5.58 |
+| GILD | 2026-12-08 | $170.81 | $167.38 | $173.37 | $158.83 | -$3.27 |
+| ROP | 2026-12-10 | $472.66 | $471.33 | $479.75 | $435.59 | -$0.46 |
+| MAR | 2026-12-11 | $418.36 | $418.36 | $424.64 | $395.77 | -$0.00 |
+| PG | 2026-12-11 | $173.65 | $173.65 | $176.25 | $166.87 | -$0.00 |
 
 ## Closed trades since Dec 7
 
-10 trades, 10 wins (100%), total +$22.78.
+11 trades, 11 wins (100%), total +$25.06.
 
 | Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |
 |---|---|---|---|---|---|---|
+| ZS | 2026-12-10 | 2026-12-11 | $262.21 | $266.15 | hit profit target (+1.5%) | +$2.28 |
 | RCL | 2026-12-10 | 2026-12-11 | $326.30 | $331.20 | hit profit target (+1.5%, pre-market 06:15 ET) | +$2.28 |
 | OKTA | 2026-12-09 | 2026-12-10 | $208.77 | $211.90 | hit profit target (+1.5%) | +$2.28 |
 | NXPI | 2026-12-08 | 2026-12-09 | $255.30 | $259.13 | hit profit target (+1.5%) | +$2.28 |
