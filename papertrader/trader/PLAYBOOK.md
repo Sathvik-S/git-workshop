@@ -82,6 +82,7 @@ Never take a higher win rate that loses money (tiny targets / no stops look good
 
 ## Idea queue (test in research/portsim, adopt only per the change rule)
 - 2026-12-04 tested: selling sooner (RSI2 > 50 or 60) did NOT raise wins (62-66%) and turned profit negative. Keep RSI2 > 70.
+- 2026-12-11 tested (bin/satellite_weight.py): more money in stock trades while the core is in T-bills (40-100% instead of 20%) made 10y return lower (27.6 -> 26.7%/yr) and drawdown deeper (-24 -> -35%). B2 alone: +9.4%/yr, only +3.2%/yr in the last 5y. Keep 20%.
 - Core ideas (C1): dual filter (QQQ > SMA175 AND SMA50 > SMA200); volatility filter (stay in T-bills when QQQ
   20d vol is extreme); faster exit / slower entry bands; GLD or TLT instead of SGOV when OUT; 3x (TQQQ) at a
   smaller weight; core/satellite weight; momentum rotation among QQQ/SPY/sector ETFs.
