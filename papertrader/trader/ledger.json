@@ -1,6 +1,6 @@
 {
  "start": 5000.0,
- "cash": 19.35,
+ "cash": 184.24,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
@@ -12,7 +12,7 @@
    "stop": 1040.95,
    "days": 3,
    "target": 1113.93,
-   "checked": 1796950763,
+   "checked": 1796999107,
    "mom": 21.3,
    "ibs": 0.078,
    "r2": 48.7
@@ -24,7 +24,7 @@
    "stop": 1310.26,
    "days": 2,
    "target": 1447.83,
-   "checked": 1796950679,
+   "checked": 1796999131,
    "mom": 25.3,
    "ibs": 0.034,
    "r2": 71.1
@@ -36,7 +36,7 @@
    "stop": 158.83,
    "days": 2,
    "target": 173.37,
-   "checked": 1796940059,
+   "checked": 1796997600,
    "mom": 16.7,
    "ibs": 0.055,
    "r2": 17.8
@@ -48,22 +48,10 @@
    "stop": 201.54,
    "days": 0,
    "target": 266.15,
-   "checked": 1796950583,
+   "checked": 1796998020,
    "mom": 36.9,
    "ibs": 0.086,
    "r2": 17.7
-  },
-  "RCL": {
-   "qty": 0.4981,
-   "entry": 326.3,
-   "date": "2026-12-10",
-   "stop": 298.26,
-   "days": 0,
-   "target": 331.2,
-   "checked": 1796949544,
-   "mom": 28.5,
-   "ibs": 0.039,
-   "r2": 30.2
   },
   "ROP": {
    "qty": 0.3439,
@@ -184,6 +172,18 @@
    "exit": 211.9,
    "reason": "hit profit target (+1.5%)",
    "days": 1,
+   "pnl": 2.28,
+   "ret": 1.4
+  },
+  {
+   "sym": "RCL",
+   "qty": 0.4981,
+   "entry_date": "2026-12-10",
+   "entry": 326.3,
+   "exit_date": "2026-12-11",
+   "exit": 331.2,
+   "reason": "hit profit target (+1.5%, pre-market 06:15 ET)",
+   "days": 0,
    "pnl": 2.28,
    "ret": 1.4
   }

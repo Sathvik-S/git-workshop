@@ -42,3 +42,5 @@
 2026-12-10 15:47:30 ENTRY RCL x0.4981 @ 326.30 target 331.20 stop 298.26 (risk to stop $14) | IBS 0.04, RSI2 30, 60d momentum +29%, 13% above 200d
 2026-12-10 15:47:30 ENTRY ROP x0.3439 @ 472.66 target 479.75 stop 435.59 (risk to stop $13) | IBS 0.01, RSI2 4, 60d momentum +26%, 24% above 200d
 2026-12-10 20:05:46 extended-hours check: 0 take-profit fill(s); 6 position(s) open
+2026-12-11 09:25:41 EXIT RCL x0.4981 @ 331.20 (hit profit target (+1.5%, pre-market 06:15 ET)), P&L +2.28 (+1.40%)
+2026-12-11 09:25:42 extended-hours check: 1 take-profit fill(s); 5 position(s) open
