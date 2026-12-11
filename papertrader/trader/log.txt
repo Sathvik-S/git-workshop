@@ -41,3 +41,4 @@
 2026-12-10 15:47:30 ENTRY ZS x0.6199 @ 262.21 target 266.15 stop 201.54 (risk to stop $38) | IBS 0.09, RSI2 18, 60d momentum +37%, 52% above 200d
 2026-12-10 15:47:30 ENTRY RCL x0.4981 @ 326.30 target 331.20 stop 298.26 (risk to stop $14) | IBS 0.04, RSI2 30, 60d momentum +29%, 13% above 200d
 2026-12-10 15:47:30 ENTRY ROP x0.3439 @ 472.66 target 479.75 stop 435.59 (risk to stop $13) | IBS 0.01, RSI2 4, 60d momentum +26%, 24% above 200d
+2026-12-10 20:05:46 extended-hours check: 0 take-profit fill(s); 6 position(s) open
