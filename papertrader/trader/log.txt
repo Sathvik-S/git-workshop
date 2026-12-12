@@ -50,3 +50,4 @@
 2026-12-11 15:47:35 signals today: 15 (MAR, PG, CL, KR, ED, MO, DUK, SO, HUM, CB, VEEV, KHC); free slots 2
 2026-12-11 15:47:35 ENTRY MAR x0.3888 @ 418.36 target 424.64 stop 395.77 (risk to stop $9) | IBS 0.08, RSI2 12, 60d momentum +25%, 13% above 200d
 2026-12-11 15:47:35 ENTRY PG x0.9368 @ 173.65 target 176.25 stop 166.87 (risk to stop $6) | IBS 0.10, RSI2 8, 60d momentum +18%, 15% above 200d
+2026-12-11 20:05:43 extended-hours check: 0 take-profit fill(s); 6 position(s) open
