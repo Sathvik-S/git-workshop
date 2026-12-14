@@ -52,3 +52,10 @@
 2026-12-11 15:47:35 ENTRY PG x0.9368 @ 173.65 target 176.25 stop 166.87 (risk to stop $6) | IBS 0.10, RSI2 8, 60d momentum +18%, 15% above 200d
 2026-12-11 20:05:43 extended-hours check: 0 take-profit fill(s); 6 position(s) open
 2026-12-14 09:25:36 extended-hours check: 0 take-profit fill(s); 6 position(s) open
+2026-12-14 15:47:52 C2 run 2026-12-14: fetched 253 symbols (SPY 700.22)
+2026-12-14 15:47:54 EXIT COST x0.1479 @ 1040.95 (hit safety stop), P&L -8.52 (-5.25%)
+2026-12-14 15:47:54 EXIT GILD x0.9519 @ 158.83 (hit safety stop), P&L -11.56 (-7.11%)
+2026-12-14 15:47:55 core: QQQ 635.75 vs 175-day avg 699.68 (-9.1%), 10-day vol 26% (max 40%) -> OUT -> hold SGOV
+2026-12-14 15:47:55 signals today: 33 (RBLX, IDXX, CCL, NCLH, RCL, ZS, U, MCK, GEHC, EW, HLT, DOCU); free slots 2
+2026-12-14 15:47:55 ENTRY RBLX x2.306 @ 70.24 target 71.29 stop 59.27 (risk to stop $25) | IBS 0.05, RSI2 53, 60d momentum +47%, 40% above 200d
+2026-12-14 15:47:55 ENTRY IDXX x0.234 @ 692.43 target 702.82 stop 644.24 (risk to stop $11) | IBS 0.08, RSI2 8, 60d momentum +35%, 20% above 200d
