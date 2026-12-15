@@ -59,3 +59,5 @@
 2026-12-14 15:47:55 signals today: 33 (RBLX, IDXX, CCL, NCLH, RCL, ZS, U, MCK, GEHC, EW, HLT, DOCU); free slots 2
 2026-12-14 15:47:55 ENTRY RBLX x2.306 @ 70.24 target 71.29 stop 59.27 (risk to stop $25) | IBS 0.05, RSI2 53, 60d momentum +47%, 40% above 200d
 2026-12-14 15:47:55 ENTRY IDXX x0.234 @ 692.43 target 702.82 stop 644.24 (risk to stop $11) | IBS 0.08, RSI2 8, 60d momentum +35%, 20% above 200d
+2026-12-14 20:05:51 EXIT RBLX x2.306 @ 71.29 (hit profit target (+1.5%, after-hours 16:50 ET)), P&L +2.26 (+1.39%)
+2026-12-14 20:05:52 extended-hours check: 1 take-profit fill(s); 5 position(s) open

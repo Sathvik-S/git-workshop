@@ -1,6 +1,6 @@
 {
  "start": 5000.0,
- "cash": 4.44,
+ "cash": 168.78,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
@@ -12,7 +12,7 @@
    "stop": 1310.26,
    "days": 4,
    "target": 1447.83,
-   "checked": 1797281271,
+   "checked": 1797296319,
    "mom": 25.3,
    "ibs": 0.034,
    "r2": 71.1
@@ -24,7 +24,7 @@
    "stop": 435.59,
    "days": 2,
    "target": 479.75,
-   "checked": 1797281265,
+   "checked": 1797283835,
    "mom": 25.8,
    "ibs": 0.013,
    "r2": 3.9
@@ -36,7 +36,7 @@
    "stop": 395.77,
    "days": 1,
    "target": 424.64,
-   "checked": 1797281263,
+   "checked": 1797282080,
    "mom": 25.3,
    "ibs": 0.081,
    "r2": 12.4
@@ -48,22 +48,10 @@
    "stop": 166.87,
    "days": 1,
    "target": 176.25,
-   "checked": 1797281268,
+   "checked": 1797291147,
    "mom": 17.7,
    "ibs": 0.1,
    "r2": 8.4
-  },
-  "RBLX": {
-   "qty": 2.3064,
-   "entry": 70.24,
-   "date": "2026-12-14",
-   "stop": 59.27,
-   "days": 0,
-   "target": 71.29,
-   "checked": 1797281275,
-   "mom": 46.9,
-   "ibs": 0.048,
-   "r2": 52.6
   },
   "IDXX": {
    "qty": 0.234,
@@ -72,7 +60,7 @@
    "stop": 644.24,
    "days": 0,
    "target": 702.82,
-   "checked": 1797281275,
+   "checked": 1797296284,
    "mom": 35.3,
    "ibs": 0.081,
    "r2": 8.2
@@ -234,6 +222,18 @@
    "days": 4,
    "pnl": -11.56,
    "ret": -7.11
+  },
+  {
+   "sym": "RBLX",
+   "qty": 2.3064,
+   "entry_date": "2026-12-14",
+   "entry": 70.24,
+   "exit_date": "2026-12-14",
+   "exit": 71.29,
+   "reason": "hit profit target (+1.5%, after-hours 16:50 ET)",
+   "days": 0,
+   "pnl": 2.26,
+   "ret": 1.39
   }
  ],
  "equity_peak": 4885.782615642548,
