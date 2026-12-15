@@ -1,30 +1,18 @@
 {
  "start": 5000.0,
- "cash": 168.78,
+ "cash": -0.01,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
  "positions": {
-  "LLY": {
-   "qty": 0.114,
-   "entry": 1426.43,
-   "date": "2026-12-08",
-   "stop": 1310.26,
-   "days": 4,
-   "target": 1447.83,
-   "checked": 1797344640,
-   "mom": 25.3,
-   "ibs": 0.034,
-   "r2": 71.1
-  },
   "ROP": {
    "qty": 0.3439,
    "entry": 472.66,
    "date": "2026-12-10",
    "stop": 435.59,
-   "days": 2,
+   "days": 3,
    "target": 479.75,
-   "checked": 1797283835,
+   "checked": 1797367629,
    "mom": 25.8,
    "ibs": 0.013,
    "r2": 3.9
@@ -34,9 +22,9 @@
    "entry": 418.36,
    "date": "2026-12-11",
    "stop": 395.77,
-   "days": 1,
+   "days": 2,
    "target": 424.64,
-   "checked": 1797282080,
+   "checked": 1797367631,
    "mom": 25.3,
    "ibs": 0.081,
    "r2": 12.4
@@ -46,9 +34,9 @@
    "entry": 173.65,
    "date": "2026-12-11",
    "stop": 166.87,
-   "days": 1,
+   "days": 2,
    "target": 176.25,
-   "checked": 1797343200,
+   "checked": 1797367631,
    "mom": 17.7,
    "ibs": 0.1,
    "r2": 8.4
@@ -58,12 +46,36 @@
    "entry": 692.43,
    "date": "2026-12-14",
    "stop": 644.24,
-   "days": 0,
+   "days": 1,
    "target": 702.82,
-   "checked": 1797296284,
+   "checked": 1797367633,
    "mom": 35.3,
    "ibs": 0.081,
    "r2": 8.2
+  },
+  "DIS": {
+   "qty": 1.2399,
+   "entry": 130.48,
+   "date": "2026-12-15",
+   "stop": 123.97,
+   "days": 0,
+   "target": 132.43,
+   "checked": 1797367637,
+   "mom": 25.2,
+   "ibs": 0.049,
+   "r2": 13.6
+  },
+  "AMGN": {
+   "qty": 0.347,
+   "entry": 464.94,
+   "date": "2026-12-15",
+   "stop": 431.94,
+   "days": 0,
+   "target": 471.91,
+   "checked": 1797367637,
+   "mom": 18.3,
+   "ibs": 0.079,
+   "r2": 12.2
   }
  },
  "closed": [
@@ -234,11 +246,23 @@
    "days": 0,
    "pnl": 2.26,
    "ret": 1.39
+  },
+  {
+   "sym": "LLY",
+   "qty": 0.114,
+   "entry_date": "2026-12-08",
+   "entry": 1426.43,
+   "exit_date": "2026-12-15",
+   "exit": 1355.8,
+   "reason": "held 5 days, time limit",
+   "days": 5,
+   "pnl": -8.21,
+   "ret": -5.05
   }
  ],
  "equity_peak": 4885.782615642548,
  "strategy": "C2",
- "core_vol": 0.258,
+ "core_vol": 0.236,
  "core": {
   "SGOV": 38.7749
  },
@@ -254,9 +278,9 @@
  ],
  "core_trend": "OUT",
  "core_px": {
-  "SGOV": 100.56,
-  "QLD": 68.09
+  "QLD": 67.04,
+  "SGOV": 100.57
  },
- "last_run": "2026-12-14",
+ "last_run": "2026-12-15",
  "core_trend_raw": false
 }
