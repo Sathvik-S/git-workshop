@@ -168,7 +168,7 @@ def run(dry=False):
     for _, s in cands[:max(free, 0)]:
         d = data[s]; e = d['c']
         size = min((1 - CFG['core_w']) * eq / CFG['slots'], L['cash'])
-        q = round(size / (e * (1 + cost)), 4)   # fractional shares
+        q = int(size / (e * (1 + cost)) * 1e4) / 1e4   # fractional shares
         if q * e < 5:
             continue
         stop = round(e - CFG['stop_atr'] * d['atr'], 2)
