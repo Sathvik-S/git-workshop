@@ -1,42 +1,44 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Wed Dec 16 2026, 12:05 ET. Strategy: C2.
+Updated: Wed Dec 16 2026, 15:47 ET. Strategy: C2.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,854.41** |
-| Total gain / loss | -$145.59 (-2.9%) |
+| **Worth now** | **$4,847.51** |
+| Total gain / loss | -$152.49 (-3.0%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,899.84 | 80% |
-| Short-term stock trades (6 open) | $954.58 | 20% |
-| Cash | $-0.01 | -0% |
+| Main holding: T-bills (SGOV), safe cash | $3,899.98 | 80% |
+| Short-term stock trades (6 open) | $947.53 | 20% |
+| Cash | $0.00 | 0% |
 
-Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 24%, limit 40%).
+Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills** (market volatility 27%, limit 40%).
 
 ## Open stock trades
 
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
-| ROP | 2026-12-10 | $472.66 | $447.76 | $479.75 | $435.59 | -$8.56 |
-| MAR | 2026-12-11 | $418.36 | $396.70 | $424.64 | $395.77 | -$8.42 |
-| PG | 2026-12-11 | $173.65 | $174.34 | $176.25 | $166.87 | +$0.65 |
-| IDXX | 2026-12-14 | $692.43 | $697.34 | $702.82 | $644.24 | +$1.15 |
-| DIS | 2026-12-15 | $130.48 | $126.30 | $132.43 | $123.97 | -$5.18 |
-| AMGN | 2026-12-15 | $464.94 | $470.47 | $471.91 | $431.94 | +$1.92 |
+| ROP | 2026-12-10 | $472.66 | $445.68 | $479.75 | $435.59 | -$9.28 |
+| PG | 2026-12-11 | $173.65 | $173.03 | $176.25 | $166.87 | -$0.58 |
+| IDXX | 2026-12-14 | $692.43 | $699.17 | $702.82 | $644.24 | +$1.58 |
+| AMGN | 2026-12-15 | $464.94 | $466.56 | $471.91 | $431.94 | +$0.56 |
+| RCL | 2026-12-16 | $305.48 | $305.48 | $310.06 | $273.21 | +$0.00 |
+| YUM | 2026-12-16 | $165.09 | $165.09 | $167.56 | $155.49 | -$0.00 |
 
 ## Closed trades since Dec 7
 
-15 trades, 12 wins (80%), total -$0.97.
+17 trades, 12 wins (71%), total -$18.74.
 
 | Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |
 |---|---|---|---|---|---|---|
+| DIS | 2026-12-15 | 2026-12-16 | $130.48 | $123.97 | hit safety stop | -$8.23 |
+| MAR | 2026-12-11 | 2026-12-16 | $418.36 | $394.24 | hit safety stop | -$9.54 |
 | LLY | 2026-12-08 | 2026-12-15 | $1426.43 | $1355.80 | held 5 days, time limit | -$8.21 |
 | RBLX | 2026-12-14 | 2026-12-14 | $70.24 | $71.29 | hit profit target (+1.5%, after-hours 16:50 ET) | +$2.26 |
 | GILD | 2026-12-08 | 2026-12-14 | $170.81 | $158.83 | hit safety stop | -$11.56 |
