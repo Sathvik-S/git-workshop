@@ -68,3 +68,4 @@
 2026-12-15 15:47:17 signals today: 24 (DIS, AMGN, HLT, MCD, WM, MA, V, ADP, LMT, ECL, SPGI, ABNB); free slots 2
 2026-12-15 15:47:17 ENTRY DIS x1.24 @ 130.48 target 132.43 stop 123.97 (risk to stop $8) | IBS 0.05, RSI2 14, 60d momentum +25%, 23% above 200d
 2026-12-15 15:47:17 ENTRY AMGN x0.347 @ 464.94 target 471.91 stop 431.94 (risk to stop $11) | IBS 0.08, RSI2 12, 60d momentum +18%, 19% above 200d
+2026-12-15 20:05:40 extended-hours check: 0 take-profit fill(s); 6 position(s) open
