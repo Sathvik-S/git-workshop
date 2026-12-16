@@ -9,7 +9,14 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C2 (since 2026-12-07) = C1 + volatility crash guard on the core
+## Current strategy: C3 (since 2026-12-16) = C2, but no new stock trades while the market trend is down
+When the core is OUT (QQQ trend down or too volatile), B2 opens no new trades; open ones run to their normal exits and
+all spare cash is swept into SGOV. When the core is IN: 80% QLD + 20% B2 as before.
+- Why: live Dec 7-16 (trend down): 17 B2 trades, 71% wins but -$18.74 (losers -5 to -6% vs winners +1.4%).
+- 10y (bin/satellite_weight.py): 0% B2 when OUT +27.3%/yr DD -23.1% vs C2 +27.1% DD -23.7%; first 5y +31.3% vs +30.9%,
+  last 5y +23.4% vs +23.4% (DD -23.1 vs -23.7). Monotonic: every extra % of B2 while OUT lowers return and deepens DD.
+
+## C2 (2026-12-07 to 12-16) = C1 + volatility crash guard on the core
 Core holds QLD only while the QQQ trend is IN (rule below) AND QQQ's 10-day volatility (annualized) is under 40%;
 otherwise SGOV. Leveraged ETFs lose most in fast, violent markets; this steps aside when the market gets violent.
 - 10y (bin/c1_check.py): core +33.3%/yr DD -28.3% (was +29.4% / -38.7%); C2 80/20 blend +29.6%/yr DD -23.7%
@@ -70,6 +77,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: B1 -> B2 (take-profit +1.5% in all sessions incl. the new 23/5 hours, hold 5, slots 6): more trades, higher win rate, lower drawdown, similar profit.
 - 2026-12-07: B2 -> C1 (80% QLD/SGOV trend core + 20% B2). User: holding QQQ/VOO beat B2. 10y: C1 +26.5%/yr vs QQQ +17.7%, DD -31% vs -36%.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
+- 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
 ## Goal (user, 2026-12-04 / 12-07)

@@ -24,5 +24,5 @@ def rep(name, f):
 print('full 10y | first 5y | last 5y')
 rep('B2 stock trades alone', lambda i,c,b: b)
 rep('C2 now: 80% core / 20% B2 always', lambda i,c,b: .8*c+.2*b)
-for w in (0.4, 0.6, 0.8, 1.0):
+for w in (0.0, 0.1, 0.4, 0.6, 0.8, 1.0):
     rep('20%% B2 in uptrend, %d%% B2 when in T-bills' % (100*w), lambda i,c,b,w=w: .8*c+.2*b if i else (1-w)*c+w*b)

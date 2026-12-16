@@ -27,7 +27,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(core_w=0.8, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -87,7 +87,7 @@ def load():
     if os.path.exists(LEDGER):
         return json.load(open(LEDGER))
     return dict(start=5000.0, cash=4872.56, prior_realized=-140.39, prior_trades=22, prior_wins=6,
-                positions={}, closed=[], equity_peak=4872.56, strategy='C2')
+                positions={}, closed=[], equity_peak=4872.56, strategy='C3')
 
 
 def save(L):
@@ -127,7 +127,7 @@ def run(dry=False):
         except Exception as e:
             pass
         time.sleep(0.1)
-    log('%s run %s: fetched %d symbols (SPY %.2f)' % (L.get('strategy', 'C2'), today, len(data), sd['c']))
+    log('%s run %s: fetched %d symbols (SPY %.2f)' % (L.get('strategy', 'C3'), today, len(data), sd['c']))
     cost = CFG['cost']
     # 0) extended-hours take-profits since the last check (overnight / pre-market)
     check(L, save_it=False)
@@ -157,6 +157,8 @@ def run(dry=False):
     # 3) satellite (B2) entries: 20% of total equity split over 6 slots
     L['equity_peak'] = max(L.get('equity_peak', eq), eq)
     free = CFG['slots'] - len(L['positions'])
+    if L.get('core_trend') == 'OUT' and not CFG['sat_when_out']:
+        log('market trend down: no new stock trades today (spare cash stays in T-bills)'); free = 0
     cands = []
     for s, d in data.items():
         if s in L['positions'] or d['date'] != today:
@@ -192,7 +194,7 @@ def close_pos(L, s, x, reason, when):
     L['cash'] = round(L['cash'] + p['qty'] * x * (1 - cost), 2)
     L['closed'].append(dict(sym=s, qty=p['qty'], entry_date=p['date'], entry=p['entry'], exit_date=when, exit=round(x, 2),
                             reason=reason, days=p.get('days', 0), pnl=round(pnl, 2), ret=round(100 * ret, 2)))
-    journal([L.get('strategy', 'C2'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
+    journal([L.get('strategy', 'C3'), s, p['qty'], p['date'], p['entry'], p['stop'], when, round(x, 2), reason, p.get('days', 0), round(pnl, 2), round(100 * ret, 2)])
     log('EXIT %s x%.4g @ %.2f (%s), P&L %+.2f (%+.2f%%)' % (s, p['qty'], x, reason, pnl, 100 * ret))
     del L['positions'][s]
 
@@ -271,14 +273,17 @@ def core(L, today, data):
             L.setdefault('core_log', []).append(dict(date=today, action='SELL', sym=s, qty=held[s], px=px[s], value=round(v, 2)))
             log('CORE SELL %s x%.4g @ %.2f = $%.2f (trend switch)' % (s, held[s], px[s], v)); del held[s]
     cur = held.get(want, 0) * px[want]
+    if not on and not CFG['sat_when_out']:
+        # C3: no new stock trades while the trend is down; all spare cash sits in T-bills
+        target = cur + L['cash'] - 1.0
     diff = target - cur
-    if abs(diff) > CFG['rebal_tol'] * eq or cur == 0:
+    if abs(diff) > CFG['rebal_tol'] * eq or cur == 0 or (not on and not CFG['sat_when_out'] and diff > 5):
         if diff > 0:
             buy = min(diff, L['cash']); q = round(buy / (px[want] * (1 + cost)), 4)
             if q > 0:
                 held[want] = round(held.get(want, 0) + q, 4); L['cash'] -= q * px[want] * (1 + cost)
                 L.setdefault('core_log', []).append(dict(date=today, action='BUY', sym=want, qty=q, px=px[want], value=round(q * px[want], 2)))
-                log('CORE BUY %s x%.4g @ %.2f = $%.2f (target %.0f%% of equity)' % (want, q, px[want], q * px[want], 100 * CFG['core_w']))
+                log('CORE BUY %s x%.4g @ %.2f = $%.2f (%.0f%% of equity now)' % (want, q, px[want], q * px[want], 100 * (cur + q * px[want]) / eq))
         else:
             q = round(min(-diff / px[want], held.get(want, 0)), 4)
             held[want] = round(held[want] - q, 4); L['cash'] += q * px[want] * (1 - cost)
@@ -339,7 +344,7 @@ def summary(L, px=None, write=True):
     t = L.get('core_trend')
     if t:
         w('Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. '
-          'Right now: **%s**%s.' % ('trend UP and calm -> holding the Nasdaq fund' if t == 'IN' else ('market too volatile -> holding T-bills' if L.get('core_vol', 0) >= CFG['vol_max'] and core_state_trend_up(L) else 'trend DOWN -> holding T-bills'),
+          'Right now: **%s**%s.' % ('trend UP and calm -> holding the Nasdaq fund' if t == 'IN' else ('market too volatile -> holding T-bills, no new stock trades' if L.get('core_vol', 0) >= CFG['vol_max'] and core_state_trend_up(L) else 'trend DOWN -> holding T-bills, no new stock trades'),
           ' (market volatility %.0f%%, limit 40%%)' % (100 * L['core_vol']) if 'core_vol' in L else ''))
         w('')
     if pos:
