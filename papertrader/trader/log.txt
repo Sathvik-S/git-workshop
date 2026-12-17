@@ -78,3 +78,4 @@
 2026-12-16 15:47:51 ENTRY RCL x0.5287 @ 305.48 target 310.06 stop 273.21 (risk to stop $17) | IBS 0.10, RSI2 7, 60d momentum +30%, 6% above 200d
 2026-12-16 15:47:51 ENTRY YUM x0.8793 @ 165.09 target 167.56 stop 155.49 (risk to stop $8) | IBS 0.00, RSI2 11, 60d momentum +18%, 7% above 200d
 2026-12-16 20:05:49 extended-hours check: 0 take-profit fill(s); 6 position(s) open
+2026-12-17 09:26:14 extended-hours check: 0 take-profit fill(s); 6 position(s) open
