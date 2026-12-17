@@ -79,3 +79,11 @@
 2026-12-16 15:47:51 ENTRY YUM x0.8793 @ 165.09 target 167.56 stop 155.49 (risk to stop $8) | IBS 0.00, RSI2 11, 60d momentum +18%, 7% above 200d
 2026-12-16 20:05:49 extended-hours check: 0 take-profit fill(s); 6 position(s) open
 2026-12-17 09:26:14 extended-hours check: 0 take-profit fill(s); 6 position(s) open
+2026-12-17 15:47:45 C3 run 2026-12-17: fetched 253 symbols (SPY 717.28)
+2026-12-17 15:47:47 EXIT ROP x0.3439 @ 444.92 (held 5 days, time limit), P&L -9.70 (-5.97%)
+2026-12-17 15:47:47 EXIT IDXX x0.234 @ 702.82 (hit profit target (+1.5%)), P&L +2.27 (+1.40%)
+2026-12-17 15:47:47 EXIT AMGN x0.347 @ 471.91 (hit profit target (+1.5%)), P&L +2.26 (+1.40%)
+2026-12-17 15:47:48 core: QQQ 664.96 vs 175-day avg 700.38 (-5.1%), 10-day vol 34% (max 40%) -> OUT -> hold SGOV
+2026-12-17 15:47:48 CORE BUY SGOV x4.769 @ 100.59 = $479.74 (90% of equity now)
+2026-12-17 15:47:48 market trend down: no new stock trades today (spare cash stays in T-bills)
+2026-12-17 15:47:48 signals today: 3 (GEHC, SPOT, DOCU); free slots 0
