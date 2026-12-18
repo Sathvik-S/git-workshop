@@ -88,3 +88,5 @@
 2026-12-17 15:47:48 market trend down: no new stock trades today (spare cash stays in T-bills)
 2026-12-17 15:47:48 signals today: 3 (GEHC, SPOT, DOCU); free slots 0
 2026-12-17 20:05:43 extended-hours check: 0 take-profit fill(s); 3 position(s) open
+2026-12-18 09:25:32 EXIT RCL x0.5287 @ 310.06 (hit profit target (+1.5%, pre-market 09:15 ET)), P&L +2.26 (+1.40%)
+2026-12-18 09:25:32 extended-hours check: 1 take-profit fill(s); 2 position(s) open

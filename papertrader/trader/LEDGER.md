@@ -1,22 +1,22 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Thu Dec 17 2026, 20:05 ET. Strategy: C3.
+Updated: Fri Dec 18 2026, 09:25 ET. Strategy: C3.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,848.22** |
-| Total gain / loss | -$151.78 (-3.0%) |
+| **Worth now** | **$4,849.72** |
+| Total gain / loss | -$150.28 (-3.0%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
 | Main holding: T-bills (SGOV), safe cash | $4,379.69 | 90% |
-| Short-term stock trades (3 open) | $467.53 | 10% |
-| Cash | $1.00 | 0% |
+| Short-term stock trades (2 open) | $305.18 | 6% |
+| Cash | $164.85 | 3% |
 
 Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills, no new stock trades** (market volatility 34%, limit 40%).
 
@@ -25,15 +25,15 @@ Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T
 | Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
 |---|---|---|---|---|---|---|
 | PG | 2026-12-11 | $173.65 | $171.90 | $176.25 | $166.87 | -$1.64 |
-| RCL | 2026-12-16 | $305.48 | $307.08 | $310.06 | $273.21 | +$0.85 |
 | YUM | 2026-12-16 | $165.09 | $163.93 | $167.56 | $155.49 | -$1.02 |
 
 ## Closed trades since Dec 7
 
-20 trades, 14 wins (70%), total -$23.91.
+21 trades, 15 wins (71%), total -$21.65.
 
 | Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |
 |---|---|---|---|---|---|---|
+| RCL | 2026-12-16 | 2026-12-18 | $305.48 | $310.06 | hit profit target (+1.5%, pre-market 09:15 ET) | +$2.26 |
 | AMGN | 2026-12-15 | 2026-12-17 | $464.94 | $471.91 | hit profit target (+1.5%) | +$2.26 |
 | IDXX | 2026-12-14 | 2026-12-17 | $692.43 | $702.82 | hit profit target (+1.5%) | +$2.27 |
 | ROP | 2026-12-10 | 2026-12-17 | $472.66 | $444.92 | held 5 days, time limit | -$9.70 |
