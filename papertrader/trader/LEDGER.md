@@ -1,38 +1,33 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Fri Dec 18 2026, 12:05 ET. Strategy: C3.
+Updated: Fri Dec 18 2026, 15:47 ET. Strategy: C3.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,843.28** |
-| Total gain / loss | -$156.72 (-3.1%) |
+| **Worth now** | **$4,841.82** |
+| Total gain / loss | -$158.18 (-3.2%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $4,367.06 | 90% |
-| Short-term stock trades (2 open) | $311.38 | 6% |
-| Cash | $164.85 | 3% |
+| Main holding: T-bills (SGOV), safe cash | $4,840.82 | 100% |
+| Short-term stock trades (0 open) | $0.00 | 0% |
+| Cash | $1.00 | 0% |
 
-Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills, no new stock trades** (market volatility 34%, limit 40%).
-
-## Open stock trades
-
-| Stock | Bought on | Buy price | Price now | Sell for profit at | Safety stop | Gain / loss now |
-|---|---|---|---|---|---|---|
-| PG | 2026-12-11 | $173.65 | $174.91 | $176.25 | $166.87 | +$1.18 |
-| YUM | 2026-12-16 | $165.09 | $167.77 | $167.56 | $155.49 | +$2.36 |
+Main holding rule: Nasdaq fund when the market trend is up and calm, otherwise T-bills. Right now: **trend DOWN -> holding T-bills, no new stock trades** (market volatility 33%, limit 40%).
 
 ## Closed trades since Dec 7
 
-21 trades, 15 wins (71%), total -$21.65.
+23 trades, 17 wins (74%), total -$19.20.
 
 | Stock | Bought | Sold | Buy price | Sell price | Why sold | Profit |
 |---|---|---|---|---|---|---|
+| YUM | 2026-12-16 | 2026-12-18 | $165.09 | $167.56 | hit profit target (+1.5%) | +$2.03 |
+| PG | 2026-12-11 | 2026-12-18 | $173.65 | $174.27 | stock bounced back up | +$0.42 |
 | RCL | 2026-12-16 | 2026-12-18 | $305.48 | $310.06 | hit profit target (+1.5%, pre-market 09:15 ET) | +$2.26 |
 | AMGN | 2026-12-15 | 2026-12-17 | $464.94 | $471.91 | hit profit target (+1.5%) | +$2.26 |
 | IDXX | 2026-12-14 | 2026-12-17 | $692.43 | $702.82 | hit profit target (+1.5%) | +$2.27 |

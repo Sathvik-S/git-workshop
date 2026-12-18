@@ -90,3 +90,10 @@
 2026-12-17 20:05:43 extended-hours check: 0 take-profit fill(s); 3 position(s) open
 2026-12-18 09:25:32 EXIT RCL x0.5287 @ 310.06 (hit profit target (+1.5%, pre-market 09:15 ET)), P&L +2.26 (+1.40%)
 2026-12-18 09:25:32 extended-hours check: 1 take-profit fill(s); 2 position(s) open
+2026-12-18 15:47:45 C3 run 2026-12-18: fetched 253 symbols (SPY 726.83)
+2026-12-18 15:47:45 EXIT PG x0.9368 @ 174.27 (stock bounced back up), P&L +0.42 (+0.26%)
+2026-12-18 15:47:45 EXIT YUM x0.8793 @ 167.56 (hit profit target (+1.5%)), P&L +2.03 (+1.40%)
+2026-12-18 15:47:46 core: QQQ 676.31 vs 175-day avg 700.76 (-3.5%), 10-day vol 33% (max 40%) -> OUT -> hold SGOV
+2026-12-18 15:47:46 CORE BUY SGOV x4.727 @ 100.28 = $474.05 (100% of equity now)
+2026-12-18 15:47:46 market trend down: no new stock trades today (spare cash stays in T-bills)
+2026-12-18 15:47:46 signals today: 1 (CPRT); free slots 0

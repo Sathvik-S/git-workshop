@@ -1,35 +1,10 @@
 {
  "start": 5000.0,
- "cash": 164.85,
+ "cash": 1.0,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
- "positions": {
-  "PG": {
-   "qty": 0.9368,
-   "entry": 173.65,
-   "date": "2026-12-11",
-   "stop": 166.87,
-   "days": 4,
-   "target": 176.25,
-   "checked": 1797601366,
-   "mom": 17.7,
-   "ibs": 0.1,
-   "r2": 8.4
-  },
-  "YUM": {
-   "qty": 0.8793,
-   "entry": 165.09,
-   "date": "2026-12-16",
-   "stop": 155.49,
-   "days": 1,
-   "target": 167.56,
-   "checked": 1797543932,
-   "mom": 18.2,
-   "ibs": 0.002,
-   "r2": 10.8
-  }
- },
+ "positions": {},
  "closed": [
   {
    "sym": "ZS",
@@ -282,13 +257,37 @@
    "days": 1,
    "pnl": 2.26,
    "ret": 1.4
+  },
+  {
+   "sym": "PG",
+   "qty": 0.9368,
+   "entry_date": "2026-12-11",
+   "entry": 173.65,
+   "exit_date": "2026-12-18",
+   "exit": 174.27,
+   "reason": "stock bounced back up",
+   "days": 5,
+   "pnl": 0.42,
+   "ret": 0.26
+  },
+  {
+   "sym": "YUM",
+   "qty": 0.8793,
+   "entry_date": "2026-12-16",
+   "entry": 165.09,
+   "exit_date": "2026-12-18",
+   "exit": 167.56,
+   "reason": "hit profit target (+1.5%)",
+   "days": 2,
+   "pnl": 2.03,
+   "ret": 1.4
   }
  ],
  "equity_peak": 4885.782615642548,
  "strategy": "C3",
- "core_vol": 0.339,
+ "core_vol": 0.327,
  "core": {
-  "SGOV": 43.5443
+  "SGOV": 48.2714
  },
  "core_log": [
   {
@@ -306,13 +305,21 @@
    "qty": 4.7694,
    "px": 100.58769989013672,
    "value": 479.74
+  },
+  {
+   "date": "2026-12-18",
+   "action": "BUY",
+   "sym": "SGOV",
+   "qty": 4.7271,
+   "px": 100.2833023071289,
+   "value": 474.05
   }
  ],
  "core_trend": "OUT",
  "core_px": {
-  "QLD": 74.29,
-  "SGOV": 100.59
+  "SGOV": 100.28,
+  "QLD": 76.78
  },
- "last_run": "2026-12-17",
+ "last_run": "2026-12-18",
  "core_trend_raw": false
 }
