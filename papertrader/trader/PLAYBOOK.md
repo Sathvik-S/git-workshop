@@ -89,6 +89,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 Never take a higher win rate that loses money (tiny targets / no stops look good until one big loss).
 
 ## Idea queue (test in research/portsim, adopt only per the change rule)
+- 2026-12-18 weekly (bin/core_ideas2.py, 10y, vol guard kept): earlier re-entry does NOT pay. Current in+2%/out-2%: +33.1%/yr DD -28.3%. in+0/out-2 +32.4% DD -32.7%; in+1/out-2 +32.3% DD -33.8%; in+2/out-3 +32.3% DD -28.3%; in+2/out-1 +32.7% DD -33.1%; half QLD when above avg +32.9% DD -29.1%. Keep. Live week: 12 stock trades, 6 wins, -$44 (5 stop/time losses of ~-$8..-12 from entries made in the sell-off); B2 2y sim still +6.9% win 75% DD -7.5%. No change.
 - 2026-12-04 tested: selling sooner (RSI2 > 50 or 60) did NOT raise wins (62-66%) and turned profit negative. Keep RSI2 > 70.
 - 2026-12-11 tested (bin/satellite_weight.py): more money in stock trades while the core is in T-bills (40-100% instead of 20%) made 10y return lower (27.6 -> 26.7%/yr) and drawdown deeper (-24 -> -35%). B2 alone: +9.4%/yr, only +3.2%/yr in the last 5y. Keep 20%.
 - 2026-12-11 weekly: profit target sweep (2y sim, 6 slots, hold 5): 1.25% +8.9% wins 78% DD -7.5%; 1.5% (current) +10.3% 75% -7.4%; 1.75% +12.1% 74% -7.9%; 2% +18.8% 72% -8.9%; 2.5% +18.3% 69% -9.8%. Higher target = more profit, fewer wins, a bit deeper drawdown: fails the rule (must beat on return AND drawdown). Watch: 2% if live data keeps confirming. Also rejected: RSI(2)<10 entries (+6.1%, DD -19.6%), no stop (+7.9%), hold 7 days (-1.9%).
