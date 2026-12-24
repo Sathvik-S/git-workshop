@@ -1,20 +1,20 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Wed Dec 23 2026, 15:47 ET. Strategy: C3.
+Updated: Thu Dec 24 2026, 12:06 ET. Strategy: C3.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,843.58** |
-| Total gain / loss | -$156.42 (-3.1%) |
+| **Worth now** | **$4,845.76** |
+| Total gain / loss | -$154.24 (-3.1%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $4,842.58 | 100% |
+| Main holding: T-bills (SGOV), safe cash | $4,844.76 | 100% |
 | Short-term stock trades (0 open) | $0.00 | 0% |
 | Cash | $1.00 | 0% |
 
