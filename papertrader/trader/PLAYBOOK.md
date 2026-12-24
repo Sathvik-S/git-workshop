@@ -9,7 +9,33 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C3 (since 2026-12-16) = C2, but no new stock trades while the market trend is down
+## Current strategy: C4 (since 2026-12-24) = 90% dip buying + 10% trend on the Nasdaq-100
+User request 2026-12-24: "make a strategy that beats QQQ in sideways markets too". Replaces C3; revert with CFG strat='C3'.
+- Dips (90%, three equal rules on QQQ daily bars): RSI2 < 10; RSI2 < 25; close in the bottom 20% of the day's range.
+  Buy at the close, sell when QQQ closes above the previous day's high or after 10 trading days. Size 2x in an uptrend, 1.5x in a downtrend.
+- Trend (10%): 2x while QQQ is above its 175-day average (+/-2% band) and 10-day vol < 40%.
+- Held as exposure/2 in QLD, the rest SGOV. No single-stock trades. Fund payouts are credited (bin/live_daily.py credit_payouts).
+- Costs in all tests: 0.05% on BOTH legs (same as the live engine), real T-bill rates, dividends, synthetic 2x before 2006.
+
+| Span | C4 | C3 core | QQQ |
+|---|---|---|---|
+| 2000-2012 | +9.9%/yr DD -49.5% | -1.1% DD -66.3% | -3.6% DD -83.0% |
+| 2013-now | +22.4% DD -28.8% | +30.0% DD -43.8% | +19.3% DD -35.1% |
+| last 10y | +24.9% DD -28.8% | +35.3% DD -28.3% | +19.8% DD -35.1% |
+| flat 6-month windows (QQQ within +/-5%), 2000-now | +2.2%, beats QQQ 54% | -9.6%, 16% | +0.4% |
+| flat windows, last 10y | +5.8%, 69% | -3.1%, 29% | -0.1% |
+
+- RULE EXCEPTION, stated openly: C4 does NOT beat C3 on 10y return, so it fails the core change rule. Adopted because C3 breaks goal 1
+  on longer data (DD -43.8% in 2015-16 vs QQQ -35.1%; it lost money 2000-2012) and because the user asked for flat-market performance.
+- CORRECTION: the C3/C2/C1 numbers below start in Oct 2017, just after a -43.8% drop. Do not quote "-24% / -28% worst drop" as its history.
+- Weak spots: lags QQQ in strong rising years (2012, 2019, 2023); flat-window edge is only 54% of windows since 2000 and gone at
+  0.2% cost; still loses in some flat periods (2001, 2015, 2018); other markets: beat holding in flat windows in 10 of 16, avg +1.2%.
+- Selection caveat: ~150 variants looked at over the same history, so there is no truly unseen Nasdaq test. The 10% trend share was picked
+  after 20% only tied QQQ in flat windows before 2013 (less trend = better flat, worse booms; smooth, not a spike).
+- Research: bin/sideways1..6.py, bin/sideways_lib.py. Weekly: bin/c4_check.py, bin/c4_parity.py (live signal must equal backtest).
+- Idea queue: half of idle cash in gold while gold trends up helped every span (+2-3%/yr) but leans on gold's 2020s rally; not adopted.
+
+## C3 (2026-12-16 to 12-24) = C2, but no new stock trades while the market trend is down
 When the core is OUT (QQQ trend down or too volatile), B2 opens no new trades; open ones run to their normal exits and
 all spare cash is swept into SGOV. When the core is IN: 80% QLD + 20% B2 as before.
 - Why: live Dec 7-16 (trend down): 17 B2 trades, 71% wins but -$18.74 (losers -5 to -6% vs winners +1.4%).
@@ -78,6 +104,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: B2 -> C1 (80% QLD/SGOV trend core + 20% B2). User: holding QQQ/VOO beat B2. 10y: C1 +26.5%/yr vs QQQ +17.7%, DD -31% vs -36%.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
 - 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
+- 2026-12-24: C3 -> C4 (dip buying first, trend second) at the user's request for flat markets. See the C4 section for the rule exception.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
 ## Goal (user, 2026-12-04 / 12-07)
