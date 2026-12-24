@@ -9,7 +9,29 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C4 (since 2026-12-24) = 90% dip buying + 10% trend on the Nasdaq-100
+## Current strategy: C5 (since 2026-12-24) = dip buying + a 0.6x ride in calm uptrends
+User request 2026-12-24: "make it beat QQQ in rising markets too". C4 lagged QQQ slightly in rising windows because it sat in T-bills between dips.
+- Same three dip rules as C4 at full weight (2x in an uptrend, 1.5x in a downtrend). New: while QQQ's trend is up and 10-day vol < 40%,
+  exposure never falls below 0.6x. Replaces C4's 10% trend sleeve. Held as exposure/2 in QLD, the rest SGOV. Revert: CFG strat='C4' or 'C3'.
+- Average result per 6 months minus QQQ (share of windows ahead), costs on both legs:
+
+| Market | 2000-2012 | 2013-now |
+|---|---|---|
+| falling | +17.9 | +9.8 |
+| flat (+/-5%) | +1.0 (47%) | +2.9 (60%) |
+| rising | +0.9 (45%) | +2.3 (53%) |
+
+- Return / worst drop: since 2000 +18.0% / -53% (QQQ +7.7 / -83); last 10y +29.2% / -30% (C4 +24.9 / -28.8, C3 core +35.3 / -28.3, QQQ +19.8 / -35.1);
+  last 3y +27.9% / -25.5% (QQQ +19.3 / -22.8: deeper drop than QQQ here).
+- Why 0.6x: smooth dial (bin/rising2.py). 0.5-0.75x beat QQQ in all three market types in both eras; 0.9x+ loses the flat edge before 2013.
+  0.6x has the best worst cell and stays ahead at 0.20% cost.
+- Weak spots: (1) average edge, not every time: about half of rising windows are behind QQQ; big straight-line years lag (2010, 2012, 2019, 2023).
+  (2) TIMING: next-open fills cut the rising edge to about zero; a full day late turns it negative. The 15:45 run must not be missed.
+  (3) On 16 other markets the rising edge did not carry over (ahead in 4, avg -0.9); flat edge did in 10 (avg +0.8).
+  (4) Another ~30 variants on the same history; treat live results as the real test.
+- Research: bin/rising1..3.py. Weekly: bin/live_check.py, bin/live_parity.py.
+
+## C4 (designed 2026-12-24, replaced the same day before its first run) = 90% dip buying + 10% trend on the Nasdaq-100
 User request 2026-12-24: "make a strategy that beats QQQ in sideways markets too". Replaces C3; revert with CFG strat='C3'.
 - Dips (90%, three equal rules on QQQ daily bars): RSI2 < 10; RSI2 < 25; close in the bottom 20% of the day's range.
   Buy at the close, sell when QQQ closes above the previous day's high or after 10 trading days. Size 2x in an uptrend, 1.5x in a downtrend.
@@ -32,7 +54,7 @@ User request 2026-12-24: "make a strategy that beats QQQ in sideways markets too
   0.2% cost; still loses in some flat periods (2001, 2015, 2018); other markets: beat holding in flat windows in 10 of 16, avg +1.2%.
 - Selection caveat: ~150 variants looked at over the same history, so there is no truly unseen Nasdaq test. The 10% trend share was picked
   after 20% only tied QQQ in flat windows before 2013 (less trend = better flat, worse booms; smooth, not a spike).
-- Research: bin/sideways1..6.py, bin/sideways_lib.py. Weekly: bin/c4_check.py, bin/c4_parity.py (live signal must equal backtest).
+- Research: bin/sideways1..6.py, bin/sideways_lib.py. 
 - Idea queue: half of idle cash in gold while gold trends up helped every span (+2-3%/yr) but leans on gold's 2020s rally; not adopted.
 
 ## C3 (2026-12-16 to 12-24) = C2, but no new stock trades while the market trend is down
@@ -105,6 +127,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
 - 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
 - 2026-12-24: C3 -> C4 (dip buying first, trend second) at the user's request for flat markets. See the C4 section for the rule exception.
+- 2026-12-24: C4 -> C5 (0.6x ride in calm uptrends) at the user's request for rising markets. Higher return, 1-3 points deeper drop.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 
 ## Goal (user, 2026-12-04 / 12-07)

@@ -1,19 +1,20 @@
-"""Live paper engine for strategy C4 (since 2026-12-24): 90% buys short dips in the Nasdaq-100, 10% follows its trend.
+"""Live paper engine for strategy C5 (since 2026-12-24): buy short dips in the Nasdaq-100, stay partly invested in calm uptrends.
 Everything is held through two funds: QLD (2x Nasdaq-100) and SGOV (T-bills). LOCAL PAPER LEDGER ONLY. Never sends a broker order.
 
 usage:
   live_daily.py run      # once per trading day at ~15:45 ET: signals from QQQ, then move QLD / SGOV to the target split
-  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4)
+  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4/C5)
   live_daily.py status   # mark to market and print the summary tables
   live_daily.py summary  # summary tables without fetching prices
 
-C4 rules (see trader/PLAYBOOK.md, research in bin/sideways*.py):
-  trend:  QQQ vs its 175-day average, +/-2% band. Trend sleeve (20%) holds 2x while the trend is up and 10-day vol < 40%.
-  dips:   three equal rules (90% together): RSI2 < 10, RSI2 < 25, close in the bottom 20% of the day's range.
+C5 rules (see trader/PLAYBOOK.md, research in bin/sideways*.py and bin/rising*.py):
+  trend:  QQQ vs its 175-day average, +/-2% band. Calm = 10-day volatility < 40%.
+  dips:   three equal rules: RSI2 < 10, RSI2 < 25, close in the bottom 20% of the day's range.
           Each buys at the close, sells when QQQ closes above the previous day's high, or after 10 trading days.
           Size 2x while the trend is up, 1.5x while it is down.
+  ride:   in a calm uptrend the exposure never falls below 0.6x, dip or no dip.
   Target exposure 0-2x is held as exposure/2 in QLD; the rest is SGOV.
-Set CFG strat='C3' to go back to the previous strategy (80% QLD/SGOV trend core + 20% B2 stock trades).
+CFG strat='C4' = 90% dips + 10% trend sleeve, no ride. strat='C3' = 80% QLD/SGOV trend core + 20% B2 stock trades.
 """
 import os, sys, json, time, csv, datetime, urllib.request, urllib.error
 import numpy as np
@@ -25,7 +26,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(strat='C4', c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(strat='C5', c5_ride=0.6, c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -116,8 +117,8 @@ def run(dry=False):
     if sd['date'] != today:
         log('market closed today (latest SPY bar %s); no trading' % sd['date']); return
     syms = [s for s in open(os.path.join(T, 'universe.txt')).read().split() if s not in ETF and not s.startswith('XL')]
-    c4 = CFG['strat'] == 'C4'
-    if c4: L['strategy'] = 'C4'; syms = list(L['positions'])   # C4 opens no single-stock trades
+    c4 = CFG['strat'] in ('C4', 'C5')
+    if c4: L['strategy'] = CFG['strat']; syms = list(L['positions'])   # C4 opens no single-stock trades
     data = {}
     for s in syms:
         try:
@@ -284,6 +285,8 @@ def c4_signal(a):
         if p is not None: trades.append((j, p, None))
     w = CFG['c4_trend']
     x = (1 - w) * held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']) + w * 2 * (trend & (vol < CFG['vol_max']))
+    if CFG['strat'] == 'C5':
+        x = np.maximum(held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']), CFG['c5_ride'] * (trend & (vol < CFG['vol_max'])))
     x[:260] = 0
     day = lambda i: datetime.datetime.fromtimestamp(ts[i], NY).date().isoformat()
     tr = [dict(rule=j, buy=day(p), buy_px=round(c[p], 2), sell=day(q) if q is not None else None, sell_px=round(c[q], 2) if q is not None else None) for j, p, q in trades]
@@ -309,7 +312,7 @@ def core_c4(L, today):
     px = {s: float(bars(s, '5d')[0][-1, 4]) for s in (CFG['core_sym'], CFG['cash_sym'])}
     q, t = CFG['core_sym'], CFG['cash_sym']; held = L.setdefault('core', {})
     eq = L['cash'] + sum(held.get(s, 0) * px[s] for s in px); want = lev / 2; now = held.get(q, 0) * px[q] / eq
-    log('C4: QQQ %.2f vs 175-day avg %.2f (%+.1f%%), trend %s, 10-day vol %.0f%%, dip rules active %d of 3 -> exposure %.2fx = %.0f%% QLD (now %.0f%%)' % (
+    log(CFG['strat'] + ': QQQ %.2f vs 175-day avg %.2f (%+.1f%%), trend %s, 10-day vol %.0f%%, dip rules active %d of 3 -> exposure %.2fx = %.0f%% QLD (now %.0f%%)' % (
         f['qqq'], f['avg'], 100 * (f['qqq'] / f['avg'] - 1), 'UP' if f['trend'] else 'DOWN', 100 * f['vol'], f['dips'], lev, 100 * want, 100 * now))
     def trade(s, v):
         """v > 0 buys $v (cost included), v < 0 sells"""
@@ -422,7 +425,7 @@ def summary(L, px=None, write=True):
     w('')
     z = L.get('c4')
     if z:
-        w('How it decides: most of the money (90%) buys the Nasdaq after short dips and sells the bounce; the rest (10%) follows the long-term trend.')
+        w('How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm it also stays partly invested (60%) between dips. Otherwise it waits in T-bills.')
         w('')
         w('- **Dip signals on now: %d of 3.**' % z['dips'])
         w('- **Long-term trend: %s** (Nasdaq fund QQQ is %.1f%% %s its trend line).' % ('UP' if L.get('core_trend_raw') else 'DOWN', abs(z['gap']), 'above' if z['gap'] >= 0 else 'below'))

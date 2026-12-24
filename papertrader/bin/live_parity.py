@@ -1,7 +1,7 @@
-"""Safety check: the live engine's C4 signal must equal the backtest's exposure on the same QQQ history; then replay core_c4 trading with share rounding."""
+"""Safety check: the live engine's live signal must equal the backtest's exposure on the same QQQ history; then replay core_c4 trading with share rounding."""
 import sys, os, json, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import live_daily as LD, sideways6 as B
-Q = B.RAW['QQQ']; ds, s, r, lev, _ = B.run(Q)
+import live_daily as LD, sideways6 as B, rising2 as R2
+Q = B.RAW['QQQ']; F = R2.feat(Q); lev = R2.ride(LD.CFG['c5_ride'])(F)[260:]; s = R2.net(F, R2.ride(LD.CFG['c5_ride'])(F))[260:]
 a = np.array([[*Q[d][:5], 0] for d in sorted(Q)], float); x, f = LD.c4_signal(a)
 print('full history: max exposure difference %.6f over %d days' % (np.abs(x[260:] - lev).max(), len(lev)))
 k = 5 * 252; y, _ = LD.c4_signal(a[-k:]); print('live 5y window vs full history, last 2 years: max difference %.6f' % np.abs(y[-504:] - x[-504:]).max())
