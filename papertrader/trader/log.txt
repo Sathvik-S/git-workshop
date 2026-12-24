@@ -109,3 +109,7 @@
 2026-12-23 15:47:26 core: QQQ 675.81 vs 175-day avg 701.39 (-3.6%), 10-day vol 32% (max 40%) -> OUT -> hold SGOV
 2026-12-23 15:47:26 market trend down: no new stock trades today (spare cash stays in T-bills)
 2026-12-23 15:47:26 signals today: 3 (ROP, DOCU, SNOW); free slots 0
+2026-12-24 15:45:37 C5 run 2026-12-24: fetched 0 symbols (SPY 740.23)
+2026-12-24 15:45:37 PAYOUT SGOV 43.5443 shares x $0.334 (2026-12-18) = +$14.54
+2026-12-24 15:45:38 C5: QQQ 680.84 vs 175-day avg 701.81 (-3.0%), trend DOWN, 10-day vol 27%, dip rules active 0 of 3 -> exposure 0.00x = 0% QLD (now 0%)
+2026-12-24 15:45:38 BUY SGOV x0.1447 @ 100.37 = $14.52
