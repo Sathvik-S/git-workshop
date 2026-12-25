@@ -113,3 +113,4 @@
 2026-12-24 15:45:37 PAYOUT SGOV 43.5443 shares x $0.334 (2026-12-18) = +$14.54
 2026-12-24 15:45:38 C5: QQQ 680.84 vs 175-day avg 701.81 (-3.0%), trend DOWN, 10-day vol 27%, dip rules active 0 of 3 -> exposure 0.00x = 0% QLD (now 0%)
 2026-12-24 15:45:38 BUY SGOV x0.1447 @ 100.37 = $14.52
+2026-12-25 15:45:35 market closed today (latest SPY bar 2026-12-24); no trading
