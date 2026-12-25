@@ -139,6 +139,9 @@ Many settings are tried each run, so a slightly better number is usually noise.
 Never take a higher win rate that loses money (tiny targets / no stops look good until one big loss).
 
 ## Idea queue (test in research/portsim, adopt only per the change rule)
+- 2026-12-25 weekly: no change to C5 (one day old; re-tuning on the same history adds nothing). New check bin/fill_time_check.py: deciding and
+  filling at 15:30 ET instead of the close costs little (Feb 2024-now, market part only: +24.5%/yr vs +26.2%, same worst drop ~-25%; QQQ +17.2% / -22.9%);
+  exposure matches the close-based signal on 89% of days. So the 15:45 run is a fair stand-in for the backtest.
 - 2026-12-18 weekly (bin/core_ideas2.py, 10y, vol guard kept): earlier re-entry does NOT pay. Current in+2%/out-2%: +33.1%/yr DD -28.3%. in+0/out-2 +32.4% DD -32.7%; in+1/out-2 +32.3% DD -33.8%; in+2/out-3 +32.3% DD -28.3%; in+2/out-1 +32.7% DD -33.1%; half QLD when above avg +32.9% DD -29.1%. Keep. Live week: 12 stock trades, 6 wins, -$44 (5 stop/time losses of ~-$8..-12 from entries made in the sell-off); B2 2y sim still +6.9% win 75% DD -7.5%. No change.
 - 2026-12-04 tested: selling sooner (RSI2 > 50 or 60) did NOT raise wins (62-66%) and turned profit negative. Keep RSI2 > 70.
 - 2026-12-11 tested (bin/satellite_weight.py): more money in stock trades while the core is in T-bills (40-100% instead of 20%) made 10y return lower (27.6 -> 26.7%/yr) and drawdown deeper (-24 -> -35%). B2 alone: +9.4%/yr, only +3.2%/yr in the last 5y. Keep 20%.
