@@ -1,26 +1,26 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Mon Dec 28 2026, 12:05 ET. Strategy: C5.
+Updated: Mon Dec 28 2026, 15:45 ET. Strategy: C5.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,860.87** |
-| Total gain / loss | -$139.13 (-2.8%) |
+| **Worth now** | **$4,860.78** |
+| Total gain / loss | -$139.22 (-2.8%) |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $4,859.86 | 100% |
+| Main holding: T-bills (SGOV), safe cash | $4,859.77 | 100% |
 | Cash | $1.01 | 0% |
 
 How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm it also stays partly invested (60%) between dips. Otherwise it waits in T-bills.
 
 - **Dip signals on now: 0 of 3.**
-- **Long-term trend: DOWN** (Nasdaq fund QQQ is 3.0% below its trend line).
+- **Long-term trend: DOWN** (Nasdaq fund QQQ is 3.5% below its trend line).
 - Money at work in the market: about 0% of the account (100% = same swing as QQQ, 200% = double).
 
 Fund payouts collected so far (T-bill interest etc.): +$14.54.
