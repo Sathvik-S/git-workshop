@@ -9,7 +9,24 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C5 (since 2026-12-24) = dip buying + a 0.6x ride in calm uptrends
+## Current strategy: C6 (since 2026-12-28) = C5 with a 1.3x ride in calm uptrends (was 0.6x)
+User request 2026-12-28: beat the best ETF month by month, by wide margins. No rule can do that every month; C6 raises the share of months ahead.
+Goal is now scored per calendar month (ledger.json 'months', table in LEDGER.md): us vs QQQ vs SPY, from the last run of the month before.
+| Calendar months | C5 ahead of QQQ / of both QQQ+SPY | C6 | avg lead per month C5 / C6 |
+|---|---|---|---|
+| 2000-12 | 57% / 41% | 61% / 49% | +1.04 / +0.99 |
+| 2013-now | 48% / 38% | 68% / 61% | +0.46 / +0.84 |
+| last 3y | 59% / 43% | 65% / 62% | +0.54 / +0.51 |
+- 1.1x-1.4x all score about the same (plateau); 1.3x is the middle. 16 other markets, any 21-day stretch: ahead 59% (C5 50%), average lead positive in 16/16 (C5 14/16).
+- Yearly / worst drop: since 2000 +19.6% / -57.9% (C5 +18.0 / -53.0); last 10y +35.6 / -31.4 (C5 +29.2 / -30.0); last 3y +26.0 / -28.8 (C5 +27.9 / -25.5).
+- COSTS OF THE SWITCH: (1) last 12 full months (to Nov 2026) C6 +1.1% vs C5 +10.8%, QQQ +6.8%, SPY +8.4%. (2) Sideways edge mostly lost: flat 6-month windows since 2000
+  -1.0% vs QQQ +0.4% (ahead 37%); last 10y +4.1 vs -0.1 (56%). (3) Months QQQ falls: ahead only 37% (C5 63%). (4) Months that start in a downtrend: ahead 43%.
+  (5) A day late cuts the lead from ~+0.8 to +0.2 a month; 0.20%/side cost cuts it to about the same. (6) Same history as every earlier test.
+- Tested and rejected: locking in a lead by switching to plain QQQ (ahead 80%+ of months, but smaller leads, no gain vs the better of QQQ/SPY, and -80% drops in 2000-02);
+  monthly rotation into the strongest of 20 ETFs (ahead 38-55%); holding some QQQ in downtrends (same hit rate, much deeper drops); 1.5-2x ride (bigger lead, fewer months, deeper drops).
+- Revert: CFG strat='C5', c5_ride=0.6. Research: bin/monthly1..3.py.
+
+## C5 (2026-12-24 to 12-28) = dip buying + a 0.6x ride in calm uptrends
 User request 2026-12-24: "make it beat QQQ in rising markets too". C4 lagged QQQ slightly in rising windows because it sat in T-bills between dips.
 - Same three dip rules as C4 at full weight (2x in an uptrend, 1.5x in a downtrend). New: while QQQ's trend is up and 10-day vol < 40%,
   exposure never falls below 0.6x. Replaces C4's 10% trend sleeve. Held as exposure/2 in QLD, the rest SGOV. Revert: CFG strat='C4' or 'C3'.
@@ -127,6 +144,7 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
 - 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
 - 2026-12-24: C3 -> C4 (dip buying first, trend second) at the user's request for flat markets. See the C4 section for the rule exception.
+- 2026-12-28: C5 -> C6 (ride 0.6x -> 1.3x) at the user's request to win month by month. Gives up most of the sideways edge.
 - 2026-12-24: C4 -> C5 (0.6x ride in calm uptrends) at the user's request for rising markets. Higher return, 1-3 points deeper drop.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
 

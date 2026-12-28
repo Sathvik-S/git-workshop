@@ -6,7 +6,7 @@ a = np.array([[*Q[d][:5], 0] for d in sorted(Q)], float); x, f = LD.c4_signal(a)
 print('full history: max exposure difference %.6f over %d days' % (np.abs(x[260:] - lev).max(), len(lev)))
 k = 5 * 252; y, _ = LD.c4_signal(a[-k:]); print('live 5y window vs full history, last 2 years: max difference %.6f' % np.abs(y[-504:] - x[-504:]).max())
 # share-level replay of core_c4 over the last 3 years, payouts included
-QL = B.load('QLD'); dd = sorted(set(Q) & set(QL)); L = dict(cash=10000., core={}, positions={}); LD.log = lambda m: None; eqs = []; want = []
+QL = B.load('QLD'); dd = sorted(set(Q) & set(QL)); L = dict(cash=10000., core={}, positions={}); LD.log = lambda m: None; LD.month_mark = lambda *a: None; eqs = []; want = []
 SG = {}; v = 100.; last = 0
 for d in sorted(Q): last = B.RAW['IRX'][d][4] if d in B.RAW['IRX'] else last; v *= 1 + last / 100 / 252 - .001 / 252; SG[d] = v   # T-bill fund with interest
 days = sorted(Q); pos = {d: i for i, d in enumerate(days)}; state = {}

@@ -1,20 +1,20 @@
-"""Live paper engine for strategy C5 (since 2026-12-24): buy short dips in the Nasdaq-100, stay partly invested in calm uptrends.
+"""Live paper engine for strategy C6 (since 2026-12-28): buy short dips in the Nasdaq-100, stay 130% invested in calm uptrends.
 Everything is held through two funds: QLD (2x Nasdaq-100) and SGOV (T-bills). LOCAL PAPER LEDGER ONLY. Never sends a broker order.
 
 usage:
   live_daily.py run      # once per trading day at ~15:45 ET: signals from QQQ, then move QLD / SGOV to the target split
-  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4/C5)
+  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4-C6)
   live_daily.py status   # mark to market and print the summary tables
   live_daily.py summary  # summary tables without fetching prices
 
-C5 rules (see trader/PLAYBOOK.md, research in bin/sideways*.py and bin/rising*.py):
+C6 rules (see trader/PLAYBOOK.md, research in bin/monthly*.py, bin/rising*.py, bin/sideways*.py):
   trend:  QQQ vs its 175-day average, +/-2% band. Calm = 10-day volatility < 40%.
   dips:   three equal rules: RSI2 < 10, RSI2 < 25, close in the bottom 20% of the day's range.
           Each buys at the close, sells when QQQ closes above the previous day's high, or after 10 trading days.
           Size 2x while the trend is up, 1.5x while it is down.
-  ride:   in a calm uptrend the exposure never falls below 0.6x, dip or no dip.
+  ride:   in a calm uptrend the exposure never falls below CFG c5_ride (1.3x; C5 used 0.6x), dip or no dip.
   Target exposure 0-2x is held as exposure/2 in QLD; the rest is SGOV.
-CFG strat='C4' = 90% dips + 10% trend sleeve, no ride. strat='C3' = 80% QLD/SGOV trend core + 20% B2 stock trades.
+CFG strat='C5', c5_ride=0.6 = previous version. strat='C4' = 90% dips + 10% trend sleeve, no ride. strat='C3' = 80% QLD/SGOV trend core + 20% B2 stock trades.
 """
 import os, sys, json, time, csv, datetime, urllib.request, urllib.error
 import numpy as np
@@ -26,7 +26,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(strat='C5', c5_ride=0.6, c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(strat='C6', c5_ride=1.3, c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -117,7 +117,7 @@ def run(dry=False):
     if sd['date'] != today:
         log('market closed today (latest SPY bar %s); no trading' % sd['date']); return
     syms = [s for s in open(os.path.join(T, 'universe.txt')).read().split() if s not in ETF and not s.startswith('XL')]
-    c4 = CFG['strat'] in ('C4', 'C5')
+    c4 = CFG['strat'] in ('C4', 'C5', 'C6')
     if c4: L['strategy'] = CFG['strat']; syms = list(L['positions'])   # C4 opens no single-stock trades
     data = {}
     for s in syms:
@@ -285,7 +285,7 @@ def c4_signal(a):
         if p is not None: trades.append((j, p, None))
     w = CFG['c4_trend']
     x = (1 - w) * held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']) + w * 2 * (trend & (vol < CFG['vol_max']))
-    if CFG['strat'] == 'C5':
+    if CFG['strat'] in ('C5', 'C6'):
         x = np.maximum(held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']), CFG['c5_ride'] * (trend & (vol < CFG['vol_max'])))
     x[:260] = 0
     day = lambda i: datetime.datetime.fromtimestamp(ts[i], NY).date().isoformat()
@@ -305,6 +305,26 @@ def credit_payouts(L, today):
             if ex <= today and n > 1e-4 and (s, ex) not in done:
                 amt = round(n * v['amount'], 2); L['cash'] = round(L['cash'] + amt, 2); L['payouts'].append(dict(sym=s, ex=ex, per_share=v['amount'], qty=round(n, 4), amount=amt))
                 log('PAYOUT %s %.4f shares x $%.3f (%s) = +$%.2f' % (s, n, v['amount'], ex, amt))
+
+
+def bench(sym, since, p0):
+    """Fund return since a past run, dividends included: (price now, % return)."""
+    r = get('/v8/finance/chart/%s?range=3mo&interval=1d&events=div' % sym)['chart']['result'][0]; c = [x for x in r['indicators']['quote'][0]['close'] if x][-1]
+    dv = sum(v['amount'] for v in r.get('events', {}).get('dividends', {}).values() if datetime.datetime.fromtimestamp(v['date'], NY).date().isoformat() > since)
+    return c, 100 * ((c + dv) / p0 - 1)
+
+
+def month_mark(L, today, eq):
+    """Month-by-month scoreboard: account vs QQQ and SPY, each month measured from the last run of the month before."""
+    M = L.setdefault('months', {}); ym = today[:7]
+    if ym not in M:
+        if M: b = M[max(M)]; base = dict(since=b['date'], eq0=b['eq'], q0=b['qqq_px'], s0=b['spy_px'])
+        else: base = dict(since='2026-12-07', eq0=4870.13, q0=643.61, s0=720.46)          # first day of the current ledger
+        M[ym] = base
+    m = M[ym]
+    try: (qp, q), (sp, s) = bench('QQQ', m['since'], m['q0']), bench('SPY', m['since'], m['s0'])
+    except Exception as e: log('WARN scoreboard not updated: %s' % e); return
+    m.update(date=today, eq=round(eq, 2), qqq_px=round(qp, 2), spy_px=round(sp, 2), us=round(100 * (eq / m['eq0'] - 1), 2), qqq=round(q, 2), spy=round(s, 2))
 
 
 def core_c4(L, today):
@@ -336,6 +356,7 @@ def core_c4(L, today):
     L['core_trend'] = 'IN' if f['trend'] and f['vol'] < CFG['vol_max'] else 'OUT'
     L['c4'] = dict(exposure=round(lev, 2), dips=f['dips'], gap=round(100 * (f['qqq'] / f['avg'] - 1), 1), qqq=round(f['qqq'], 2),
                    trades=[y for y in f['trades'] if y['buy'] >= L['c4_start']])
+    month_mark(L, today, L['cash'] + sum(n * px.get(s, 0) for s, n in held.items()))
     return px
 
 
@@ -414,6 +435,14 @@ def summary(L, px=None, write=True):
     w('| **Worth now** | **$%s** |' % format(eq, ',.2f'))
     w('| Total gain / loss | %s (%+.1f%%) |' % (money(eq - L['start']), 100 * (eq / L['start'] - 1)))
     w('')
+    if L.get('months'):
+        w('## Month by month: us vs the index funds'); w(''); w('| Month | Our account | QQQ | SPY | Beat both? |'); w('|---|---|---|---|---|')
+        for k in sorted(L['months'], reverse=True):
+            m = L['months'][k]
+            if 'us' not in m: continue
+            nm = datetime.date(int(k[:4]), int(k[5:]), 1).strftime('%b %Y') + (' (from Dec 7)' if k == '2026-12' else '') + (' so far' if k == et_now().date().isoformat()[:7] else '')
+            w('| %s | %+.1f%% | %+.1f%% | %+.1f%% | %s |' % (nm, m['us'], m['qqq'], m['spy'], 'Yes' if m['us'] > max(m['qqq'], m['spy']) else 'No'))
+        w('')
     w('## Where the money is')
     w('')
     w('| Part | Value | Share |')
@@ -425,7 +454,7 @@ def summary(L, px=None, write=True):
     w('')
     z = L.get('c4')
     if z:
-        w('How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm it also stays partly invested (60%) between dips. Otherwise it waits in T-bills.')
+        w('How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm it also stays invested between dips, at %.0f%% of the account. Otherwise it waits in T-bills.' % (100 * CFG['c5_ride']))
         w('')
         w('- **Dip signals on now: %d of 3.**' % z['dips'])
         w('- **Long-term trend: %s** (Nasdaq fund QQQ is %.1f%% %s its trend line).' % ('UP' if L.get('core_trend_raw') else 'DOWN', abs(z['gap']), 'above' if z['gap'] >= 0 else 'below'))
