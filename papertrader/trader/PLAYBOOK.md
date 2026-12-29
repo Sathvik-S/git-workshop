@@ -144,6 +144,8 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
 - 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
 - 2026-12-24: C3 -> C4 (dip buying first, trend second) at the user's request for flat markets. See the C4 section for the rule exception.
+- FORECAST for Jan 2027 (made 2026-12-28, do not edit; score it on Jan 29): typical (median) us +1.9%, QQQ +2.5%, SPY +1.4%; 8-in-10 range us -4.5..+5.9, QQQ -8.7..+8.6, SPY -5.5..+6.2.
+  Chance ahead of QQQ ~40-50%, of SPY ~50-55%, of both ~30-45%. Basis: bin/month_odds.py 19 (19-day stretches from trend down, gap -6..-1%, no dip on; 279 starts but only ~35 separate episodes).
 - 2026-12-28: C5 -> C6 (ride 0.6x -> 1.3x) at the user's request to win month by month. Gives up most of the sideways edge.
 - 2026-12-24: C4 -> C5 (0.6x ride in calm uptrends) at the user's request for rising markets. Higher return, 1-3 points deeper drop.
   Change rule for the core: keep SMA/band unless a neighbour beats it on 10y return AND drawdown AND both 5y halves.
