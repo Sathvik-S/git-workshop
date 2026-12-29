@@ -117,3 +117,7 @@
 2026-12-28 15:45:38 C5 run 2026-12-28: fetched 0 symbols (SPY 738.23)
 2026-12-28 15:45:39 C5: QQQ 677.59 vs 175-day avg 701.97 (-3.5%), trend DOWN, 10-day vol 27%, dip rules active 0 of 3 -> exposure 0.00x = 0% QLD (now 0%)
 2026-12-28 15:57:20 Strategy changed C5 -> C6 (130% between dips in calm uptrends, was 60%). No trade needed: trend is down, no dip on. Month scoreboard added.
+2026-12-29 15:45:37 C7 run 2026-12-29: fetched 0 symbols (SPY 736.20)
+2026-12-29 15:45:38 C7: QQQ 674.53 vs 175-day avg 702.14 (-3.9%), trend DOWN (early recovery), 10-day vol 26%, dip rules active 0 of 3 -> exposure 1.30x = 65% QLD (now 0%)
+2026-12-29 15:45:38 SELL SGOV x31.5141 @ 100.38 = $3163.52
+2026-12-29 15:45:38 BUY QLD x41.3650 @ 76.35 = $3158.22

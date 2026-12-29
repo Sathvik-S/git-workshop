@@ -1,34 +1,35 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Tue Dec 29 2026, 12:05 ET. Strategy: C6.
+Updated: Tue Dec 29 2026, 15:45 ET. Strategy: C7.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,861.26** |
-| Total gain / loss | -$138.74 (-2.8%) |
+| **Worth now** | **$4,858.07** |
+| Total gain / loss | -$141.93 (-2.8%) |
 
 ## Month by month: us vs the index funds
 
 | Month | Our account | QQQ | SPY | Beat both? |
 |---|---|---|---|---|
-| Dec 2026 (from Dec 7) so far | -0.2% | +5.7% | +2.9% | No |
+| Dec 2026 (from Dec 7) so far | -0.2% | +5.0% | +2.5% | No |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $4,860.25 | 100% |
-| Cash | $1.01 | 0% |
+| Main holding: T-bills (SGOV), safe cash | $1,696.70 | 35% |
+| Main holding: Nasdaq 2x fund (QLD) | $3,158.22 | 65% |
+| Cash | $3.16 | 0% |
 
 How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm, or a recovery is under way, it also stays invested between dips, at 130% of the account. Otherwise it waits in T-bills.
 
 - **Dip signals on now: 0 of 3.**
-- **Long-term trend: DOWN** (Nasdaq fund QQQ is 3.5% below its trend line).
-- **Recovery under way: no** (in a downtrend this means QQQ is back above its 20-day and 50-day averages).
-- Money at work in the market: about 0% of the account (100% = same swing as QQQ, 200% = double).
+- **Long-term trend: DOWN** (Nasdaq fund QQQ is 3.9% below its trend line).
+- **Recovery under way: YES** (in a downtrend this means QQQ is back above its 20-day and 50-day averages).
+- Money at work in the market: about 130% of the account (100% = same swing as QQQ, 200% = double).
 
 Fund payouts collected so far (T-bill interest etc.): +$14.54.
 
