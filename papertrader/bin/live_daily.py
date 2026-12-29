@@ -1,20 +1,21 @@
-"""Live paper engine for strategy C6 (since 2026-12-28): buy short dips in the Nasdaq-100, stay 130% invested in calm uptrends.
+"""Live paper engine for strategy C7 (since 2026-12-29): buy short dips in the Nasdaq-100, stay 130% invested in calm uptrends and in recoveries.
 Everything is held through two funds: QLD (2x Nasdaq-100) and SGOV (T-bills). LOCAL PAPER LEDGER ONLY. Never sends a broker order.
 
 usage:
   live_daily.py run      # once per trading day at ~15:45 ET: signals from QQQ, then move QLD / SGOV to the target split
-  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4-C6)
+  live_daily.py check    # extended-hours take-profit check for left-over stock trades (none are opened by C4-C7)
   live_daily.py status   # mark to market and print the summary tables
   live_daily.py summary  # summary tables without fetching prices
 
-C6 rules (see trader/PLAYBOOK.md, research in bin/monthly*.py, bin/rising*.py, bin/sideways*.py):
+C7 rules (see trader/PLAYBOOK.md, research in bin/monthly*.py, bin/rising*.py, bin/sideways*.py):
   trend:  QQQ vs its 175-day average, +/-2% band. Calm = 10-day volatility < 40%.
   dips:   three equal rules: RSI2 < 10, RSI2 < 25, close in the bottom 20% of the day's range.
           Each buys at the close, sells when QQQ closes above the previous day's high, or after 10 trading days.
           Size 2x while the trend is up, 1.5x while it is down.
   ride:   in a calm uptrend the exposure never falls below CFG c5_ride (1.3x; C5 used 0.6x), dip or no dip.
+  early:  the same ride also applies in a downtrend while QQQ closes above both its 20-day and 50-day averages (C7).
   Target exposure 0-2x is held as exposure/2 in QLD; the rest is SGOV.
-CFG strat='C5', c5_ride=0.6 = previous version. strat='C4' = 90% dips + 10% trend sleeve, no ride. strat='C3' = 80% QLD/SGOV trend core + 20% B2 stock trades.
+CFG strat='C6' = no early re-entry. strat='C5', c5_ride=0.6 = smaller ride. strat='C4' = 90% dips + 10% trend sleeve, no ride. strat='C3' = 80% QLD/SGOV trend core + 20% B2 stock trades.
 """
 import os, sys, json, time, csv, datetime, urllib.request, urllib.error
 import numpy as np
@@ -26,7 +27,7 @@ T = os.path.join(ROOT, 'trader')
 LEDGER = os.path.join(T, 'ledger.json')
 JOURNAL = os.path.join(T, 'journal.csv')
 LOG = os.path.join(T, 'log.txt')
-CFG = dict(strat='C6', c5_ride=1.3, c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
+CFG = dict(strat='C7', c5_ride=1.3, c4_trend=0.1, c4_up=2.0, c4_down=1.5, c4_hold=10, c4_tol=0.02, core_w=0.8, sat_when_out=False, core_sym='QLD', cash_sym='SGOV', core_sma=175, core_band=0.02, vol_lb=10, vol_max=0.40, rebal_tol=0.05, tp=0.015, ibs_max=0.10, trend=200, rsi_exit=70, max_hold=5, stop_atr=3.0, slots=6, min_px=10.0,
            min_dv=2e7, mom=60, cost=0.0005)
 ETF = {'SPY', 'QQQ', 'DIA', 'IWM', 'GLD', 'SLV', 'TLT'}
 UA = 'Mozilla/5.0 (paper-trader research)'
@@ -117,7 +118,7 @@ def run(dry=False):
     if sd['date'] != today:
         log('market closed today (latest SPY bar %s); no trading' % sd['date']); return
     syms = [s for s in open(os.path.join(T, 'universe.txt')).read().split() if s not in ETF and not s.startswith('XL')]
-    c4 = CFG['strat'] in ('C4', 'C5', 'C6')
+    c4 = CFG['strat'] in ('C4', 'C5', 'C6', 'C7')
     if c4: L['strategy'] = CFG['strat']; syms = list(L['positions'])   # C4 opens no single-stock trades
     data = {}
     for s in syms:
@@ -285,12 +286,15 @@ def c4_signal(a):
         if p is not None: trades.append((j, p, None))
     w = CFG['c4_trend']
     x = (1 - w) * held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']) + w * 2 * (trend & (vol < CFG['vol_max']))
-    if CFG['strat'] in ('C5', 'C6'):
+    if CFG['strat'] in ('C5', 'C6', 'C7'):
         x = np.maximum(held.mean(0) * np.where(trend, CFG['c4_up'], CFG['c4_down']), CFG['c5_ride'] * (trend & (vol < CFG['vol_max'])))
+    sma = lambda k: np.r_[np.full(k - 1, np.inf), (cs[k:] - cs[:-k]) / k]
+    early = ~trend & (vol < CFG['vol_max']) & (c > sma(20)) & (c > sma(50))
+    if CFG['strat'] == 'C7': x = np.maximum(x, CFG['c5_ride'] * early)
     x[:260] = 0
     day = lambda i: datetime.datetime.fromtimestamp(ts[i], NY).date().isoformat()
     tr = [dict(rule=j, buy=day(p), buy_px=round(c[p], 2), sell=day(q) if q is not None else None, sell_px=round(c[q], 2) if q is not None else None) for j, p, q in trades]
-    return np.clip(x, 0, 2), dict(trend=bool(trend[-1]), vol=float(vol[-1]), avg=float(cs[-1] - cs[-1 - k]) / k, qqq=float(c[-1]), dips=int(held[:, -1].sum()), trades=tr)
+    return np.clip(x, 0, 2), dict(early=bool(early[-1]) and CFG['strat'] == 'C7', trend=bool(trend[-1]), vol=float(vol[-1]), avg=float(cs[-1] - cs[-1 - k]) / k, qqq=float(c[-1]), dips=int(held[:, -1].sum()), trades=tr)
 
 
 def credit_payouts(L, today):
@@ -332,8 +336,8 @@ def core_c4(L, today):
     px = {s: float(bars(s, '5d')[0][-1, 4]) for s in (CFG['core_sym'], CFG['cash_sym'])}
     q, t = CFG['core_sym'], CFG['cash_sym']; held = L.setdefault('core', {})
     eq = L['cash'] + sum(held.get(s, 0) * px[s] for s in px); want = lev / 2; now = held.get(q, 0) * px[q] / eq
-    log(CFG['strat'] + ': QQQ %.2f vs 175-day avg %.2f (%+.1f%%), trend %s, 10-day vol %.0f%%, dip rules active %d of 3 -> exposure %.2fx = %.0f%% QLD (now %.0f%%)' % (
-        f['qqq'], f['avg'], 100 * (f['qqq'] / f['avg'] - 1), 'UP' if f['trend'] else 'DOWN', 100 * f['vol'], f['dips'], lev, 100 * want, 100 * now))
+    log(CFG['strat'] + ': QQQ %.2f vs 175-day avg %.2f (%+.1f%%), trend %s%s, 10-day vol %.0f%%, dip rules active %d of 3 -> exposure %.2fx = %.0f%% QLD (now %.0f%%)' % (
+        f['qqq'], f['avg'], 100 * (f['qqq'] / f['avg'] - 1), 'UP' if f['trend'] else 'DOWN', ' (early recovery)' if f['early'] else '', 100 * f['vol'], f['dips'], lev, 100 * want, 100 * now))
     def trade(s, v):
         """v > 0 buys $v (cost included), v < 0 sells"""
         if v > 0: n = int(min(v, L['cash']) / (px[s] * (1 + cost)) * 1e4) / 1e4; L['cash'] -= n * px[s] * (1 + cost)
@@ -354,7 +358,7 @@ def core_c4(L, today):
     L['core_px'] = {k: round(v, 2) for k, v in px.items()}
     L.setdefault('c4_start', today); L['core_trend_raw'] = f['trend']; L['core_vol'] = round(f['vol'], 3)
     L['core_trend'] = 'IN' if f['trend'] and f['vol'] < CFG['vol_max'] else 'OUT'
-    L['c4'] = dict(exposure=round(lev, 2), dips=f['dips'], gap=round(100 * (f['qqq'] / f['avg'] - 1), 1), qqq=round(f['qqq'], 2),
+    L['c4'] = dict(early=f['early'], exposure=round(lev, 2), dips=f['dips'], gap=round(100 * (f['qqq'] / f['avg'] - 1), 1), qqq=round(f['qqq'], 2),
                    trades=[y for y in f['trades'] if y['buy'] >= L['c4_start']])
     month_mark(L, today, L['cash'] + sum(n * px.get(s, 0) for s, n in held.items()))
     return px
@@ -454,10 +458,11 @@ def summary(L, px=None, write=True):
     w('')
     z = L.get('c4')
     if z:
-        w('How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm it also stays invested between dips, at %.0f%% of the account. Otherwise it waits in T-bills.' % (100 * CFG['c5_ride']))
+        w('How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm, or a recovery is under way, it also stays invested between dips, at %.0f%% of the account. Otherwise it waits in T-bills.' % (100 * CFG['c5_ride']))
         w('')
         w('- **Dip signals on now: %d of 3.**' % z['dips'])
         w('- **Long-term trend: %s** (Nasdaq fund QQQ is %.1f%% %s its trend line).' % ('UP' if L.get('core_trend_raw') else 'DOWN', abs(z['gap']), 'above' if z['gap'] >= 0 else 'below'))
+        w('- **Recovery under way: %s** (in a downtrend this means QQQ is back above its 20-day and 50-day averages).' % ('YES' if z.get('early') else 'no'))
         w('- Money at work in the market: about %.0f%% of the account (100%% = same swing as QQQ, 200%% = double).' % (100 * z['exposure']))
         w('')
         tr = z.get('trades', [])

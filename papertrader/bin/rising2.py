@@ -2,6 +2,9 @@
 from rising1 import *
 def ride(b, k=None, ld=1.5):
     return lambda f: np.maximum(f['ens'] * np.where(f['T'], 2, ld), b * (f['T'] & (f['v10'] < .4)))
+def live(b=1.3, ld=1.5):
+    """C7 (live since 2026-12-29): C6 plus the same ride in a downtrend once QQQ is back above both its 20-day and 50-day averages."""
+    return lambda f: np.maximum(ride(b, ld=ld)(f), b * (~f['T'] & (f['v10'] < .4) & (f['C'] > f['m20']) & (f['C'] > f['m50'])))
 if __name__ == '__main__':
     with ProcessPoolExecutor(4) as ex: F = list(ex.map(feat, [RAW['QQQ']] + [get(k)[1] for k in MK]))
     f, fs = F[0], F[1:]; R = f['r']; yrs = f['yr']; ok = np.arange(len(R)) >= ST

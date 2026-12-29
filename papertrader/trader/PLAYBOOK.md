@@ -9,7 +9,23 @@ Commit and push trader/ after every run, so a container restart can never lose t
     # live run needs only bin/live_daily.py (fetches its own data); research needs:
     python3 -I papertrader/bin/fetch.py daily
 
-## Current strategy: C6 (since 2026-12-28) = C5 with a 1.3x ride in calm uptrends (was 0.6x)
+## Current strategy: C7 (since 2026-12-29) = C6 + early re-entry in recoveries
+User request 2026-12-28: beat QQQ and SPY in January too. January starts in a downtrend, where C6 sat in T-bills between dips.
+New rule: in a downtrend, while QQQ closes above BOTH its 20-day and 50-day averages (and 10-day vol < 40%), hold the same 1.3x ride.
+| | C6 | C7 |
+|---|---|---|
+| 19-day stretches that start like now (downtrend, above both averages, gap -6..-1%, no dip): ahead of QQQ / both | 29% / 28% | 82% / 65% |
+| Calendar months 2013-now: ahead of QQQ / both | 68% / 61% | 72% / 64% |
+| Calendar months 2000-12 | 61% / 49% | 65% / 53% |
+| Yearly / worst drop since 2000 | +19.6 / -57.9 | +21.0 / -60.6 |
+| last 10y | +35.6 / -31.4 | +36.4 / -31.4 |
+| last 3y | +26.0 / -28.8 | +29.0 / -28.8 |
+- Average pairs 10/40, 10/50, 20/40, 20/60, 30/60, 30/70 all give 58-64% 'both' from the same kind of start (C6 28%), so it is not one lucky setting.
+- Caveats: the 82% / 65% rests on only ~16 separate episodes and the rule was picked for this exact situation; expect less. 16 other markets: about neutral vs C6
+  (ahead 60% vs 59%, better yearly in only 7/16). If QQQ falls >3% from such a start: average -7.2%, ahead of both only 19% (C6 loses less there).
+- Rejected: always holding 1x-1.3x in downtrends (since-2000 worst drop much deeper before 2013). Revert: CFG strat='C6'. Research: bin/monthly4.py.
+
+## C6 (designed 2026-12-28, replaced before its first trade) = C5 with a 1.3x ride in calm uptrends (was 0.6x)
 User request 2026-12-28: beat the best ETF month by month, by wide margins. No rule can do that every month; C6 raises the share of months ahead.
 Goal is now scored per calendar month (ledger.json 'months', table in LEDGER.md): us vs QQQ vs SPY, from the last run of the month before.
 | Calendar months | C5 ahead of QQQ / of both QQQ+SPY | C6 | avg lead per month C5 / C6 |
@@ -144,6 +160,9 @@ Many settings are tried each run, so a slightly better number is usually noise.
 - 2026-12-07: C1 -> C2 (add 10-day vol < 40% crash guard to the core). 10y blend +29.6%/yr DD -23.7%.
 - 2026-12-16: C2 -> C3 (no new stock trades while the core is OUT; spare cash to T-bills). Live B2 in the downtrend lost money; 10y backtest better on return and drawdown in both halves.
 - 2026-12-24: C3 -> C4 (dip buying first, trend second) at the user's request for flat markets. See the C4 section for the rule exception.
+- 2026-12-29: C6 -> C7 (early re-entry above the 20- and 50-day averages) at the user's request for January.
+- SECOND FORECAST for Jan 2027 with C7 (do not edit; score both on Jan 29), if QQQ still starts January above both averages: typical us +4.2%, QQQ +3.5%, SPY +1.8%;
+  8-in-10 range us -7.4..+10.8. Raw odds: ahead of QQQ 82%, both 65%; discounted for the small sample and the rule being chosen for this case: ~55-60% for both.
 - FORECAST for Jan 2027 (made 2026-12-28, do not edit; score it on Jan 29): typical (median) us +1.9%, QQQ +2.5%, SPY +1.4%; 8-in-10 range us -4.5..+5.9, QQQ -8.7..+8.6, SPY -5.5..+6.2.
   Chance ahead of QQQ ~40-50%, of SPY ~50-55%, of both ~30-45%. Basis: bin/month_odds.py 19 (19-day stretches from trend down, gap -6..-1%, no dip on; 279 starts but only ~35 separate episodes).
 - 2026-12-28: C5 -> C6 (ride 0.6x -> 1.3x) at the user's request to win month by month. Gives up most of the sideways edge.
