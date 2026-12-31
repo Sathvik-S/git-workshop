@@ -1,14 +1,14 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Wed Dec 30 2026, 15:45 ET. Strategy: C7.
+Updated: Thu Dec 31 2026, 12:05 ET. Strategy: C7.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,803.60** |
-| Total gain / loss | -$196.40 (-3.9%) |
+| **Worth now** | **$4,770.72** |
+| Total gain / loss | -$229.28 (-4.6%) |
 
 ## Month by month: us vs the index funds
 
@@ -20,8 +20,8 @@ Updated: Wed Dec 30 2026, 15:45 ET. Strategy: C7.
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,601.21 | 75% |
-| Main holding: Nasdaq 2x fund (QLD) | $1,201.38 | 25% |
+| Main holding: T-bills (SGOV), safe cash | $3,602.51 | 76% |
+| Main holding: Nasdaq 2x fund (QLD) | $1,167.19 | 24% |
 | Cash | $1.01 | 0% |
 
 How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm, or a recovery is under way, it also stays invested between dips, at 130% of the account. Otherwise it waits in T-bills.
