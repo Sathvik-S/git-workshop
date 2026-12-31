@@ -1,6 +1,6 @@
 {
  "start": 5000.0,
- "cash": 1.01,
+ "cash": 1.22,
  "prior_realized": -140.39,
  "prior_trades": 22,
  "prior_wins": 6,
@@ -285,10 +285,10 @@
  ],
  "equity_peak": 4885.782615642548,
  "strategy": "C7",
- "core_vol": 0.258,
+ "core_vol": 0.259,
  "core": {
-  "SGOV": 35.8673,
-  "QLD": 16.0032
+  "SGOV": 23.7751,
+  "QLD": 32.5107
  },
  "core_log": [
   {
@@ -354,14 +354,30 @@
    "qty": 18.9653,
    "px": 100.4,
    "value": 1904.19
+  },
+  {
+   "date": "2026-12-31",
+   "action": "SELL",
+   "sym": "SGOV",
+   "qty": 12.0922,
+   "px": 100.46,
+   "value": 1214.72
+  },
+  {
+   "date": "2026-12-31",
+   "action": "BUY",
+   "sym": "QLD",
+   "qty": 16.5075,
+   "px": 73.5,
+   "value": 1213.3
   }
  ],
  "core_trend": "OUT",
  "core_px": {
-  "QLD": 75.07,
-  "SGOV": 100.4
+  "QLD": 73.5,
+  "SGOV": 100.46
  },
- "last_run": "2026-12-30",
+ "last_run": "2026-12-31",
  "core_trend_raw": false,
  "payouts": [
   {
@@ -375,15 +391,22 @@
  "c4_start": "2026-12-24",
  "c4": {
   "early": false,
-  "exposure": 0.5,
-  "dips": 1,
-  "gap": -4.7,
-  "qqq": 668.93,
+  "exposure": 1.0,
+  "dips": 2,
+  "gap": -5.7,
+  "qqq": 662.03,
   "trades": [
+   {
+    "rule": 0,
+    "buy": "2026-12-31",
+    "buy_px": 662.03,
+    "sell": null,
+    "sell_px": null
+   },
    {
     "rule": 1,
     "buy": "2026-12-30",
-    "buy_px": 668.93,
+    "buy_px": 669.63,
     "sell": null,
     "sell_px": null
    }
@@ -395,13 +418,13 @@
    "eq0": 4870.13,
    "q0": 643.61,
    "s0": 720.46,
-   "date": "2026-12-30",
-   "eq": 4803.6,
-   "qqq_px": 668.93,
-   "spy_px": 729.47,
-   "us": -1.37,
-   "qqq": 4.12,
-   "spy": 1.57
+   "date": "2026-12-31",
+   "eq": 4779.08,
+   "qqq_px": 662.07,
+   "spy_px": 722.76,
+   "us": -1.87,
+   "qqq": 3.05,
+   "spy": 0.64
   }
  }
 }

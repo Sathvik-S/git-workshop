@@ -1,35 +1,35 @@
 # Paper trading account (practice money, no real orders)
 
-Updated: Thu Dec 31 2026, 12:05 ET. Strategy: C7.
+Updated: Thu Dec 31 2026, 15:45 ET. Strategy: C7.
 
 ## Balance
 
 | | |
 |---|---|
 | Started with (Nov 4) | $5,000.00 |
-| **Worth now** | **$4,770.72** |
-| Total gain / loss | -$229.28 (-4.6%) |
+| **Worth now** | **$4,779.08** |
+| Total gain / loss | -$220.92 (-4.4%) |
 
 ## Month by month: us vs the index funds
 
 | Month | Our account | QQQ | SPY | Beat both? |
 |---|---|---|---|---|
-| Dec 2026 (from Dec 7) so far | -1.4% | +4.1% | +1.6% | No |
+| Dec 2026 (from Dec 7) so far | -1.9% | +3.0% | +0.6% | No |
 
 ## Where the money is
 
 | Part | Value | Share |
 |---|---|---|
-| Main holding: T-bills (SGOV), safe cash | $3,602.51 | 76% |
-| Main holding: Nasdaq 2x fund (QLD) | $1,167.19 | 24% |
-| Cash | $1.01 | 0% |
+| Main holding: T-bills (SGOV), safe cash | $2,388.33 | 50% |
+| Main holding: Nasdaq 2x fund (QLD) | $2,389.54 | 50% |
+| Cash | $1.22 | 0% |
 
 How it decides: buys the Nasdaq after short dips and sells the bounce. While the long-term trend is up and calm, or a recovery is under way, it also stays invested between dips, at 130% of the account. Otherwise it waits in T-bills.
 
-- **Dip signals on now: 1 of 3.**
-- **Long-term trend: DOWN** (Nasdaq fund QQQ is 4.7% below its trend line).
+- **Dip signals on now: 2 of 3.**
+- **Long-term trend: DOWN** (Nasdaq fund QQQ is 5.7% below its trend line).
 - **Recovery under way: no** (in a downtrend this means QQQ is back above its 20-day and 50-day averages).
-- Money at work in the market: about 50% of the account (100% = same swing as QQQ, 200% = double).
+- Money at work in the market: about 100% of the account (100% = same swing as QQQ, 200% = double).
 
 ## Nasdaq dip trades (new strategy, since 2026-12-24)
 
@@ -37,7 +37,8 @@ How it decides: buys the Nasdaq after short dips and sells the bounce. While the
 
 | Bought | Sold | Buy price | Sell price | Result |
 |---|---|---|---|---|
-| 2026-12-30 | still open | $668.93 | - | - |
+| 2026-12-30 | still open | $669.63 | - | - |
+| 2026-12-31 | still open | $662.03 | - | - |
 
 Fund payouts collected so far (T-bill interest etc.): +$14.54.
 
