@@ -129,3 +129,4 @@
 2026-12-31 15:45:32 C7: QQQ 662.03 vs 175-day avg 702.32 (-5.7%), trend DOWN, 10-day vol 26%, dip rules active 2 of 3 -> exposure 1.00x = 50% QLD (now 25%)
 2026-12-31 15:45:32 SELL SGOV x12.0922 @ 100.46 = $1214.72
 2026-12-31 15:45:32 BUY QLD x16.5075 @ 73.50 = $1213.30
+2027-01-01 15:45:39 market closed today (latest SPY bar 2026-12-31); no trading
