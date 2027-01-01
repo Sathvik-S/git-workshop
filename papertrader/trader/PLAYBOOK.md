@@ -178,6 +178,10 @@ Many settings are tried each run, so a slightly better number is usually noise.
 Never take a higher win rate that loses money (tiny targets / no stops look good until one big loss).
 
 ## Idea queue (test in research/portsim, adopt only per the change rule)
+- 2027-01-01 weekly: no change to C7. Week (Dec 24 - Dec 31) live -1.6% vs QQQ -2.7%, SPY -2.3%. The early re-entry bought Dec 29 and was switched off Dec 30:
+  it cost ~$55 (~1.1%) vs C6, which would have been about -0.5%. One whipsaw is not evidence; the tests include many. Live fills match the backtest signal on every day.
+  Odds from starts like now (downtrend, dip on, gap -9..-3%; 358 starts, ~33 episodes, next 19 days): beat QQQ 58%, SPY 57%, both 45%; typical +1.2%, 8-in-10 range -5.6..+10.2%.
+  weekly.sh now runs its checks in parallel after filling the shared price cache (~30 seconds).
 - 2026-12-25 weekly: no change to C5 (one day old; re-tuning on the same history adds nothing). New check bin/fill_time_check.py: deciding and
   filling at 15:30 ET instead of the close costs little (Feb 2024-now, market part only: +24.5%/yr vs +26.2%, same worst drop ~-25%; QQQ +17.2% / -22.9%);
   exposure matches the close-based signal on 89% of days. So the 15:45 run is a fair stand-in for the backtest.
